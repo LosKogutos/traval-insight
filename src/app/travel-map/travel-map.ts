@@ -96,14 +96,20 @@ export class TravelMapComponent implements AfterViewInit, OnDestroy {
 
               forkJoin([left$, right$]).subscribe({
                 next: ([leftApi, rightApi]) => {
-                  popup.setContent(this.buildCompareHtml(headerLeft, leftApi, headerRight, rightApi));
+                  const compared = this.buildApiHtmlCompared(leftApi, rightApi);
+                  popup.setContent(
+                    this.buildCompareHtml(headerLeft, compared.leftHtml, headerRight, compared.rightHtml)
+                  );
                 },
                 error: () => {
                   forkJoin({
                     left: left$.pipe(), right: right$.pipe()
                   }).subscribe({
                     next: ({ left, right }) => {
-                      popup.setContent(this.buildCompareHtml(headerLeft, left, headerRight, right));
+                      const compared = this.buildApiHtmlCompared(left, right);
+                      popup.setContent(
+                        this.buildCompareHtml(headerLeft, compared.leftHtml, headerRight, compared.rightHtml)
+                      );
                     },
                     error: () => {
                       popup.setContent(this.buildCompareHtml(headerLeft, undefined, headerRight, undefined)
@@ -122,13 +128,12 @@ export class TravelMapComponent implements AfterViewInit, OnDestroy {
   }
 
   private buildCompareHtml(
-    leftHeaderHtml: string, leftApi?: CountryApi,
-    rightHeaderHtml?: string, rightApi?: CountryApi
+    leftHeaderHtml: string, leftBodyHtml?: string, rightHeaderHtml?: string, rightBodyHtml?: string
   ): string {
     const left = `
     <div style="border:1px solid #e5e7eb;border-radius:12px;padding:10px;background:#fff;">
       ${leftHeaderHtml}
-      ${leftApi ? this.buildApiHtml(leftApi) : `
+      ${leftBodyHtml ? leftBodyHtml : `
         <div style="margin-top:10px;padding:10px;border:1px dashed #e5e7eb;border-radius:8px;background:#fcfcfc;font-size:13px;">
           Loading…
         </div>
@@ -141,7 +146,7 @@ export class TravelMapComponent implements AfterViewInit, OnDestroy {
       ${rightHeaderHtml ?? `
         <div style="font-weight:600;margin-bottom:6px;">Poland</div>
       `}
-      ${rightApi ? this.buildApiHtml(rightApi) : `
+      ${rightBodyHtml ? rightBodyHtml : `
         <div style="margin-top:10px;padding:10px;border:1px dashed #e5e7eb;border-radius:8px;background:#fcfcfc;font-size:13px;">
           Loading…
         </div>
@@ -368,106 +373,195 @@ export class TravelMapComponent implements AfterViewInit, OnDestroy {
   `;
   }
 
-  private buildApiHtml(api: CountryApi): string {
-    const t1 = api.tier1 ?? {};
-    const t2 = api.tier2 ?? {};
+  private buildApiHtmlCompared(left: CountryApi, right: CountryApi): { leftHtml: string; rightHtml: string } {
+    const L1 = left.tier1 ?? {}, R1 = right.tier1 ?? {};
+    const L2 = left.tier2 ?? {}, R2 = right.tier2 ?? {};
 
-    const s = t1.safety_and_security ?? {};
-    const r = t1.road_safety ?? {};
-    const w = t1.weather_and_climate ?? {};
-    const c = t1.costs_and_budgeting ?? {};
-    const tp = t1.travel_practicalities ?? {};
+    // skróty
+    const sL = L1.safety_and_security ?? {}, sR = R1.safety_and_security ?? {};
+    const rL = L1.road_safety ?? {}, rR = R1.road_safety ?? {};
+    const cL = L1.costs_and_budgeting ?? {}, cR = R1.costs_and_budgeting ?? {};
+    const tpL = L1.travel_practicalities ?? {}, tpR = R1.travel_practicalities ?? {};
 
-    const bestMonths = (w.best_months_to_visit ?? []).map(m => this.pill(m)).join('') || '—';
+    const simL = L2.travel_practicalities?.internet_sim ?? {};
+    const simR = R2.travel_practicalities?.internet_sim ?? {};
+    const curL = L2.travel_practicalities?.currency_info ?? {};
+    const curR = R2.travel_practicalities?.currency_info ?? {};
 
-    // koszty
-    const hostel = this.eurRange(c.accommodation_eur?.budget_hostel_range);
-    const hotel = this.eurRange(c.accommodation_eur?.mid_range_hotel_range);
-    const meal = this.eurRange(c.meals_eur?.cheap_local_meal_range);
-    const dinner = this.eurRange(c.meals_eur?.mid_range_restaurant_for_two_range);
-    const urban = this.eur(c.public_transport_eur?.urban_ticket);
-    const inter = this.eurRange(c.public_transport_eur?.intercity_ticket_range);
-    const taxi = this.eurRange(c.taxi_uber_15min_range_eur);
+    const infraL = L2.infrastructure_and_mobility ?? {};
+    const infraR = L2.infrastructure_and_mobility ?? {};
+    const expL = L2.traveler_experience ?? {};
+    const expR = L2.traveler_experience ?? {};
+    const idxL = L2.indices_and_benchmarks ?? {};
+    const idxR = L2.indices_and_benchmarks ?? {};
 
-    // tier2
-    const t2c = t2.costs_and_budgeting ?? {};
-    const t2tp = t2.travel_practicalities ?? {};
-    const sim = t2tp.internet_sim ?? {};
-    const cur = t2tp.currency_info ?? {};
-    const infra = t2.infrastructure_and_mobility ?? {};
-    const exp = t2.traveler_experience ?? {};
-    const idx = t2.indices_and_benchmarks ?? {};
+    // koszty → niższe lepsze (porównujemy środki przedziałów)
+    const hostelL = this.mid(cL.accommodation_eur?.budget_hostel_range);
+    const hostelR = this.mid(cR.accommodation_eur?.budget_hostel_range);
+    const hotelL = this.mid(cL.accommodation_eur?.mid_range_hotel_range);
+    const hotelR = this.mid(cR.accommodation_eur?.mid_range_hotel_range);
+    const mealL = this.mid(cL.meals_eur?.cheap_local_meal_range);
+    const mealR = this.mid(cR.meals_eur?.cheap_local_meal_range);
+    const dinnerL = this.mid(cL.meals_eur?.mid_range_restaurant_for_two_range);
+    const dinnerR = this.mid(cR.meals_eur?.mid_range_restaurant_for_two_range);
+    const urbanL = cL.public_transport_eur?.urban_ticket;
+    const urbanR = cR.public_transport_eur?.urban_ticket;
+    const interL = this.mid(cL.public_transport_eur?.intercity_ticket_range);
+    const interR = this.mid(cR.public_transport_eur?.intercity_ticket_range);
+    const taxiL = this.mid(cL.taxi_uber_15min_range_eur);
+    const taxiR = this.mid(cR.taxi_uber_15min_range_eur);
 
-    return `
+    // LEWA kolumna – każdy chip ma klasę zależną od porównania (left vs right)
+    const leftHtml = `
     <div style="margin-top:10px;font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;">
 
       <div style="border:1px solid #e5e7eb;border-radius:10px;padding:10px;margin-bottom:8px;background:#fff;">
         <div style="font-weight:700;margin-bottom:6px;">🔐 Safety & Security</div>
-        <div>${this.scoreChip('Petty theft', s.petty_theft_rate)}${this.scoreChip('Violent crime', s.violent_crime_rate)}${this.scoreChip('Perception', s.safety_perception_score)}</div>
-        ${s.summary ? `<div style="font-size:12px;color:#444;margin-top:6px;">${this.escapeHtml(s.summary)}</div>` : ''}
+        <div>
+          ${this.cmpChip('Petty theft', sL.petty_theft_rate, this.compareClass(sL.petty_theft_rate, sR.petty_theft_rate, 'lower', 'left'))}
+          ${this.cmpChip('Violent crime', sL.violent_crime_rate, this.compareClass(sL.violent_crime_rate, sR.violent_crime_rate, 'lower', 'left'))}
+          ${this.cmpChip('Perception', sL.safety_perception_score, this.compareClass(sL.safety_perception_score, sR.safety_perception_score, 'higher', 'left'))}
+        </div>
+        ${sL.summary ? `<div style="font-size:12px;color:#444;margin-top:6px;">${this.escapeHtml(sL.summary)}</div>` : ''}
       </div>
 
       <div style="border:1px solid #e5e7eb;border-radius:10px;padding:10px;margin-bottom:8px;background:#fff;">
         <div style="font-weight:700;margin-bottom:6px;">🚘 Road safety</div>
-        <div>${this.scoreChip('Accidents /100k', r.accidents_per_100k)}${this.scoreChip('Driving conditions', r.driving_conditions_score)}</div>
-        ${r.summary ? `<div style="font-size:12px;color:#444;margin-top:6px;">${this.escapeHtml(r.summary)}</div>` : ''}
+        <div>
+          ${this.cmpChip('Accidents /100k', rL.accidents_per_100k, this.compareClass(rL.accidents_per_100k, rR.accidents_per_100k, 'lower', 'left'))}
+          ${this.cmpChip('Driving conditions', rL.driving_conditions_score, this.compareClass(rL.driving_conditions_score, rR.driving_conditions_score, 'higher', 'left'))}
+        </div>
+        ${rL.summary ? `<div style="font-size:12px;color:#444;margin-top:6px;">${this.escapeHtml(rL.summary)}</div>` : ''}
       </div>
 
       <div style="border:1px solid #e5e7eb;border-radius:10px;padding:10px;margin-bottom:8px;background:#fff;">
-        <div style="font-weight:700;margin-bottom:6px;">⛅ Weather & Climate</div>
-        <div style="font-size:12px;color:#444;margin-bottom:6px;">Best months:</div>
-        <div>${bestMonths}</div>
-      </div>
-
-      <div style="border:1px solid #e5e7eb;border-radius:10px;padding:10px;margin-bottom:8px;background:#fff;">
-        <div style="font-weight:700;margin-bottom:6px;">💶 Costs & Budgeting</div>
-        <div style="font-size:13px;">
-          <div><b>Hostel (budget):</b> ${hostel}</div>
-          <div><b>Hotel (mid-range):</b> ${hotel}</div>
-          <div><b>Meal (cheap):</b> ${meal}</div>
-          <div><b>Restaurant (2p):</b> ${dinner}</div>
-          <div><b>Public transport (urban):</b> ${urban}</div>
-          <div><b>Intercity ticket:</b> ${inter}</div>
-          <div><b>Taxi/Uber 15 min:</b> ${taxi}</div>
+        <div style="font-weight:700;margin-bottom:6px;">💶 Costs (lower is better)</div>
+        <div>
+          ${this.cmpChip('Hostel', hostelL, this.compareClass(hostelL, hostelR, 'lower', 'left'))}
+          ${this.cmpChip('Hotel', hotelL, this.compareClass(hotelL, hotelR, 'lower', 'left'))}
+          ${this.cmpChip('Meal', mealL, this.compareClass(mealL, mealR, 'lower', 'left'))}
+          ${this.cmpChip('Dinner (2p)', dinnerL, this.compareClass(dinnerL, dinnerR, 'lower', 'left'))}
+          ${this.cmpChip('Urban ticket', urbanL, this.compareClass(urbanL, urbanR, 'lower', 'left'))}
+          ${this.cmpChip('Intercity', interL, this.compareClass(interL, interR, 'lower', 'left'))}
+          ${this.cmpChip('Taxi 15min', taxiL, this.compareClass(taxiL, taxiR, 'lower', 'left'))}
         </div>
       </div>
 
       <div style="border:1px solid #e5e7eb;border-radius:10px;padding:10px;margin-bottom:8px;background:#fff;">
-        <div style="font-weight:700;margin-bottom:6px;">🧭 Travel practicalities</div>
-        ${tp.visa_requirements ? `<div><b>Visa:</b> ${this.escapeHtml(tp.visa_requirements)}</div>` : ''}
-        <div><b>Main language:</b> ${this.escapeHtml(tp.languages?.main_language ?? '—')}</div>
-        <div><b>English proficiency:</b> ${tp.languages?.english_proficiency_index ?? '—'}</div>
-      </div>
-
-      ${t2 ? `
-      <div style="border:1px solid #e5e7eb;border-radius:10px;padding:10px;margin-bottom:8px;background:#fff;">
-        <div style="font-weight:700;margin-bottom:6px;">📶 SIM & Currency</div>
-        <div><b>SIM availability:</b> ${this.escapeHtml(sim.availability ?? '—')}</div>
-        <div><b>SIM cost:</b> ${this.eurRange(sim.average_cost_range_eur)}</div>
-        <div><b>Data allowance:</b> ${sim.data_allowance_gb ?? '—'} GB</div>
-        <div style="margin-top:6px;"><b>Currency:</b> ${this.escapeHtml(cur.currency ?? '—')}</div>
-        <div><b>EUR rate:</b> ${cur.exchange_rate_to_eur ?? '—'}</div>
-        <div><b>Card acceptance:</b> ${cur.card_acceptance_score ?? '—'}</div>
-      </div>
-
-      <div style="border:1px solid #e5e7eb;border-radius:10px;padding:10px;margin-bottom:8px;background:#fff;">
-        <div style="font-weight:700;margin-bottom:6px;">🚆 Infrastructure & Experience</div>
-        <div><b>Public transport coverage:</b> ${t2.infrastructure_and_mobility?.public_transport_coverage_score ?? '—'}</div>
-        ${infra.summary ? `<div style="font-size:12px;color:#444;margin-top:6px;">${this.escapeHtml(infra.summary)}</div>` : ''}
-        <div style="margin-top:6px;"><b>Hospitality:</b> ${exp.hospitality_score ?? '—'} | <b>Solo safety:</b> ${exp.solo_travel_safety_score ?? '—'} | <b>LGBTQ+:</b> ${exp.lgbtq_safety_score ?? '—'}</div>
-        <div style="margin-top:6px;">${(exp.key_activity_categories ?? []).map(k => this.pill(k)).join('')}</div>
+        <div style="font-weight:700;margin-bottom:6px;">🧭 Practicalities</div>
+        <div>
+          ${this.cmpChip('English proficiency', tpL.languages?.english_proficiency_index, this.compareClass(tpL.languages?.english_proficiency_index, tpR.languages?.english_proficiency_index, 'higher', 'left'))}
+        </div>
+        ${tpL.visa_requirements ? `<div style="font-size:12px;color:#444;margin-top:6px;"><b>Visa:</b> ${this.escapeHtml(tpL.visa_requirements)}</div>` : ''}
       </div>
 
       <div style="border:1px solid #e5e7eb;border-radius:10px;padding:10px;background:#fff;">
-        <div style="font-weight:700;margin-bottom:6px;">📊 Indices</div>
-        <div><b>HDI:</b> ${idx.human_development_index ?? '—'} | <b>Peace rank:</b> ${idx.global_peace_index_rank ?? '—'} | <b>Cost of living:</b> ${idx.cost_of_living_index ?? '—'}</div>
-        <div><b>Climate risk:</b> ${idx.climate_risk_index ?? '—'} | <b>Tourism competitiveness rank:</b> ${idx.tourism_competitiveness_index_rank ?? '—'}</div>
+        <div style="font-weight:700;margin-bottom:6px;">🚆 Infra & Experience / 📊 Indices</div>
+        <div>
+          ${this.cmpChip('PT coverage', infraL.public_transport_coverage_score, this.compareClass(infraL.public_transport_coverage_score, infraR.public_transport_coverage_score, 'higher', 'left'))}
+          ${this.cmpChip('Hospitality', expL.hospitality_score, this.compareClass(expL.hospitality_score, expR.hospitality_score, 'higher', 'left'))}
+          ${this.cmpChip('Solo safety', expL.solo_travel_safety_score, this.compareClass(expL.solo_travel_safety_score, expR.solo_travel_safety_score, 'higher', 'left'))}
+          ${this.cmpChip('LGBTQ+', expL.lgbtq_safety_score, this.compareClass(expL.lgbtq_safety_score, expR.lgbtq_safety_score, 'higher', 'left'))}
+          ${this.cmpChip('HDI', idxL.human_development_index, this.compareClass(idxL.human_development_index, idxR.human_development_index, 'higher', 'left'))}
+          ${this.cmpChip('Peace rank', idxL.global_peace_index_rank, this.compareClass(idxL.global_peace_index_rank, idxR.global_peace_index_rank, 'rank', 'left'))}
+          ${this.cmpChip('Cost of living', idxL.cost_of_living_index, this.compareClass(idxL.cost_of_living_index, idxR.cost_of_living_index, 'lower', 'left'))}
+          ${this.cmpChip('Climate risk', idxL.climate_risk_index, this.compareClass(idxL.climate_risk_index, idxR.climate_risk_index, 'lower', 'left'))}
+          ${this.cmpChip('Tourism rank', idxL.tourism_competitiveness_index_rank, this.compareClass(idxL.tourism_competitiveness_index_rank, idxR.tourism_competitiveness_index_rank, 'rank', 'left'))}
+        </div>
       </div>
-      ` : ''}
     </div>
   `;
+
+    // PRAWA kolumna – te same metryki, ale porównane „po stronie prawej”
+    const rightHtml = `
+    <div style="margin-top:10px;font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;">
+
+      <div style="border:1px solid #e5e7eb;border-radius:10px;padding:10px;margin-bottom:8px;background:#fff;">
+        <div style="font-weight:700;margin-bottom:6px;">🔐 Safety & Security</div>
+        <div>
+          ${this.cmpChip('Petty theft', sR.petty_theft_rate, this.compareClass(sL.petty_theft_rate, sR.petty_theft_rate, 'lower', 'right'))}
+          ${this.cmpChip('Violent crime', sR.violent_crime_rate, this.compareClass(sL.violent_crime_rate, sR.violent_crime_rate, 'lower', 'right'))}
+          ${this.cmpChip('Perception', sR.safety_perception_score, this.compareClass(sL.safety_perception_score, sR.safety_perception_score, 'higher', 'right'))}
+        </div>
+        ${sR.summary ? `<div style="font-size:12px;color:#444;margin-top:6px;">${this.escapeHtml(sR.summary)}</div>` : ''}
+      </div>
+
+      <div style="border:1px solid #e5e7eb;border-radius:10px;padding:10px;margin-bottom:8px;background:#fff;">
+        <div style="font-weight:700;margin-bottom:6px;">🚘 Road safety</div>
+        <div>
+          ${this.cmpChip('Accidents /100k', rR.accidents_per_100k, this.compareClass(rL.accidents_per_100k, rR.accidents_per_100k, 'lower', 'right'))}
+          ${this.cmpChip('Driving conditions', rR.driving_conditions_score, this.compareClass(rL.driving_conditions_score, rR.driving_conditions_score, 'higher', 'right'))}
+        </div>
+        ${rR.summary ? `<div style="font-size:12px;color:#444;margin-top:6px;">${this.escapeHtml(rR.summary)}</div>` : ''}
+      </div>
+
+      <div style="border:1px solid #e5e7eb;border-radius:10px;padding:10px;margin-bottom:8px;background:#fff;">
+        <div style="font-weight:700;margin-bottom:6px;">💶 Costs (lower is better)</div>
+        <div>
+          ${this.cmpChip('Hostel', hostelR, this.compareClass(hostelL, hostelR, 'lower', 'right'))}
+          ${this.cmpChip('Hotel', hotelR, this.compareClass(hotelL, hotelR, 'lower', 'right'))}
+          ${this.cmpChip('Meal', mealR, this.compareClass(mealL, mealR, 'lower', 'right'))}
+          ${this.cmpChip('Dinner (2p)', dinnerR, this.compareClass(dinnerL, dinnerR, 'lower', 'right'))}
+          ${this.cmpChip('Urban ticket', urbanR, this.compareClass(urbanL, urbanR, 'lower', 'right'))}
+          ${this.cmpChip('Intercity', interR, this.compareClass(interL, interR, 'lower', 'right'))}
+          ${this.cmpChip('Taxi 15min', taxiR, this.compareClass(taxiL, taxiR, 'lower', 'right'))}
+        </div>
+      </div>
+
+      <div style="border:1px solid #e5e7eb;border-radius:10px;padding:10px;margin-bottom:8px;background:#fff;">
+        <div style="font-weight:700;margin-bottom:6px;">🧭 Practicalities</div>
+        <div>
+          ${this.cmpChip('English proficiency', tpR.languages?.english_proficiency_index, this.compareClass(tpL.languages?.english_proficiency_index, tpR.languages?.english_proficiency_index, 'higher', 'right'))}
+        </div>
+        ${tpR.visa_requirements ? `<div style="font-size:12px;color:#444;margin-top:6px;"><b>Visa:</b> ${this.escapeHtml(tpR.visa_requirements)}</div>` : ''}
+      </div>
+
+      <div style="border:1px solid #e5e7eb;border-radius:10px;padding:10px;background:#fff;">
+        <div style="font-weight:700;margin-bottom:6px;">🚆 Infra & Experience / 📊 Indices</div>
+        <div>
+          ${this.cmpChip('PT coverage', infraR.public_transport_coverage_score, this.compareClass(infraL.public_transport_coverage_score, infraR.public_transport_coverage_score, 'higher', 'right'))}
+          ${this.cmpChip('Hospitality', expR.hospitality_score, this.compareClass(expL.hospitality_score, expR.hospitality_score, 'higher', 'right'))}
+          ${this.cmpChip('Solo safety', expR.solo_travel_safety_score, this.compareClass(expL.solo_travel_safety_score, expR.solo_travel_safety_score, 'higher', 'right'))}
+          ${this.cmpChip('LGBTQ+', expR.lgbtq_safety_score, this.compareClass(expL.lgbtq_safety_score, expR.lgbtq_safety_score, 'higher', 'right'))}
+          ${this.cmpChip('HDI', idxR.human_development_index, this.compareClass(idxL.human_development_index, idxR.human_development_index, 'higher', 'right'))}
+          ${this.cmpChip('Peace rank', idxR.global_peace_index_rank, this.compareClass(idxL.global_peace_index_rank, idxR.global_peace_index_rank, 'rank', 'right'))}
+          ${this.cmpChip('Cost of living', idxR.cost_of_living_index, this.compareClass(idxL.cost_of_living_index, idxR.cost_of_living_index, 'lower', 'right'))}
+          ${this.cmpChip('Climate risk', idxR.climate_risk_index, this.compareClass(idxL.climate_risk_index, idxR.climate_risk_index, 'lower', 'right'))}
+          ${this.cmpChip('Tourism rank', idxR.tourism_competitiveness_index_rank, this.compareClass(idxL.tourism_competitiveness_index_rank, idxR.tourism_competitiveness_index_rank, 'rank', 'right'))}
+        </div>
+      </div>
+    </div>
+  `;
+
+    return { leftHtml, rightHtml };
   }
 
+
+
+  // zwraca klasę koloru dla lewej/prawej strony
+  private compareClass(left?: number, right?: number, mode: BetterMode = 'higher', side: 'left' | 'right' = 'left'): string {
+    if (left == null || right == null || isNaN(left) || isNaN(right)) return 'ti-neutral';
+    const diff = left - right;
+    let leftBetter = false;
+    if (mode === 'higher') leftBetter = left > right;
+    else if (mode === 'lower') leftBetter = left < right;
+    else if (mode === 'rank') leftBetter = left < right; // mniejszy rank = lepiej
+    const same = Math.abs(diff) < 1e-9;
+    if (same) return 'ti-neutral';
+    const good = (side === 'left') ? leftBetter : !leftBetter;
+    return good ? 'ti-good' : 'ti-bad';
+  }
+
+  // chip z porównaniem
+  private cmpChip(label: string, value: number | undefined, cls: string): string {
+    const txt = (value == null || isNaN(value)) ? '—' : this.num1.format(value);
+    return `<div class="ti-chip ${cls}"><b>${this.escapeHtml(label)}:</b> ${this.escapeHtml(txt)}</div>`;
+  }
+
+  // porównanie zakresów (np. ceny) – używamy środka przedziału
+  private mid(r?: [number, number]): number | undefined {
+    return (!r || r.length < 2) ? undefined : (r[0] + r[1]) / 2;
+  }
 
   // 5) Proste escapery, aby uniknąć wstrzyknięć w HTML (ostrożnie z danymi z plików)
   private escapeHtml(v: string): string {
