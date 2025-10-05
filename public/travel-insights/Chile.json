@@ -1,0 +1,149 @@
+{
+  "country": "Chile",
+  "tier1": {
+    "safety_and_security": {
+      "petty_theft_rate": 3.0,
+      "violent_crime_rate": 0.6,
+      "safety_perception_score": 8.0,
+      "summary": "Safe country; petty theft possible in Santiago; remote areas very safe."
+    },
+    "road_safety": {
+      "accidents_per_100k": 8.0,
+      "driving_conditions_score": 8.5,
+      "summary": "Good highways; mountainous routes in Patagonia require care."
+    },
+    "weather_and_climate": {
+      "temperature_celsius_avg": {
+        "jan": 20,
+        "feb": 20,
+        "mar": 18,
+        "apr": 15,
+        "may": 12,
+        "jun": 10,
+        "jul": 9,
+        "aug": 11,
+        "sep": 13,
+        "oct": 16,
+        "nov": 18,
+        "dec": 19
+      },
+      "rainfall_mm_avg": {
+        "jan": 20,
+        "feb": 20,
+        "mar": 30,
+        "apr": 60,
+        "may": 100,
+        "jun": 120,
+        "jul": 110,
+        "aug": 80,
+        "sep": 60,
+        "oct": 40,
+        "nov": 30,
+        "dec": 20
+      },
+      "daylight_hours_avg": {
+        "jan": 14,
+        "feb": 13,
+        "mar": 12,
+        "apr": 11,
+        "may": 10,
+        "jun": 10,
+        "jul": 10,
+        "aug": 11,
+        "sep": 12,
+        "oct": 13,
+        "nov": 14,
+        "dec": 14
+      },
+      "best_months_to_visit": [
+        "October",
+        "November",
+        "March",
+        "April"
+      ]
+    },
+    "costs_and_budgeting": {
+      "accommodation_eur": {
+        "budget_hostel_range": [
+          12,
+          20
+        ],
+        "mid_range_hotel_range": [
+          50,
+          90
+        ]
+      },
+      "meals_eur": {
+        "cheap_local_meal_range": [
+          6,
+          10
+        ],
+        "mid_range_restaurant_for_two_range": [
+          30,
+          50
+        ]
+      },
+      "public_transport_eur": {
+        "urban_ticket": 1.0,
+        "intercity_ticket_range": [
+          10,
+          40
+        ]
+      },
+      "taxi_uber_15min_range_eur": [
+        8,
+        14
+      ]
+    },
+    "travel_practicalities": {
+      "visa_requirements": "Visa-free for many countries.",
+      "languages": {
+        "main_language": "Spanish",
+        "english_proficiency_index": 0.55
+      }
+    }
+  },
+  "tier2": {
+    "costs_and_budgeting": {
+      "attractions_museum_entry_avg_eur": 6
+    },
+    "travel_practicalities": {
+      "internet_sim": {
+        "availability": "high",
+        "average_cost_range_eur": [
+          5,
+          10
+        ],
+        "data_allowance_gb": 10
+      },
+      "currency_info": {
+        "currency": "CLP",
+        "exchange_rate_to_eur": 0.001,
+        "card_acceptance_score": 9.0
+      }
+    },
+    "infrastructure_and_mobility": {
+      "public_transport_coverage_score": 8.5,
+      "summary": "Efficient city transit; reliable intercity buses; good internal flights."
+    },
+    "traveler_experience": {
+      "hospitality_score": 8.7,
+      "solo_travel_safety_score": 8.3,
+      "lgbtq_safety_score": 8.5,
+      "key_activity_categories": [
+        "mountains",
+        "nature",
+        "wine",
+        "culture",
+        "deserts"
+      ]
+    },
+    "indices_and_benchmarks": {
+      "human_development_index": 0.86,
+      "global_peace_index_rank": 45,
+      "cost_of_living_index": 55.0,
+      "climate_risk_index": 46,
+      "tourism_competitiveness_index_rank": 30
+    }
+  }
+}

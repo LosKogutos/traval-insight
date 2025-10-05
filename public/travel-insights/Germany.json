@@ -1,0 +1,150 @@
+{
+  "country": "Germany",
+  "tier1": {
+    "safety_and_security": {
+      "petty_theft_rate": 3.0,
+      "violent_crime_rate": 0.4,
+      "safety_perception_score": 8.6,
+      "summary": "Very safe overall; petty theft can occur in busy tourist hubs and stations."
+    },
+    "road_safety": {
+      "accidents_per_100k": 3.2,
+      "driving_conditions_score": 9.0,
+      "summary": "Excellent roads and enforcement; autobahn sections without speed limits require caution."
+    },
+    "weather_and_climate": {
+      "temperature_celsius_avg": {
+        "jan": 1,
+        "feb": 2,
+        "mar": 6,
+        "apr": 9,
+        "may": 14,
+        "jun": 18,
+        "jul": 19,
+        "aug": 19,
+        "sep": 15,
+        "oct": 10,
+        "nov": 5,
+        "dec": 2
+      },
+      "rainfall_mm_avg": {
+        "jan": 45,
+        "feb": 40,
+        "mar": 45,
+        "apr": 50,
+        "may": 60,
+        "jun": 70,
+        "jul": 70,
+        "aug": 65,
+        "sep": 55,
+        "oct": 50,
+        "nov": 50,
+        "dec": 55
+      },
+      "daylight_hours_avg": {
+        "jan": 8,
+        "feb": 9,
+        "mar": 11,
+        "apr": 13,
+        "may": 15,
+        "jun": 16,
+        "jul": 16,
+        "aug": 15,
+        "sep": 13,
+        "oct": 11,
+        "nov": 9,
+        "dec": 8
+      },
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "July",
+        "August",
+        "September"
+      ]
+    },
+    "costs_and_budgeting": {
+      "accommodation_eur": {
+        "budget_hostel_range": [
+          20,
+          30
+        ],
+        "mid_range_hotel_range": [
+          70,
+          100
+        ]
+      },
+      "meals_eur": {
+        "cheap_local_meal_range": [
+          10,
+          15
+        ],
+        "mid_range_restaurant_for_two_range": [
+          40,
+          60
+        ]
+      },
+      "public_transport_eur": {
+        "urban_ticket": 3.0,
+        "intercity_ticket_range": [
+          20,
+          70
+        ]
+      },
+      "taxi_uber_15min_range_eur": [
+        16,
+        24
+      ]
+    },
+    "travel_practicalities": {
+      "visa_requirements": "Schengen visa required for non-EU/EEA citizens.",
+      "languages": {
+        "main_language": "German",
+        "english_proficiency_index": 0.65
+      }
+    }
+  },
+  "tier2": {
+    "costs_and_budgeting": {
+      "attractions_museum_entry_avg_eur": 10
+    },
+    "travel_practicalities": {
+      "internet_sim": {
+        "availability": "high",
+        "average_cost_range_eur": [
+          10,
+          20
+        ],
+        "data_allowance_gb": 8
+      },
+      "currency_info": {
+        "currency": "EUR",
+        "exchange_rate_to_eur": 1.0,
+        "card_acceptance_score": 9.3
+      }
+    },
+    "infrastructure_and_mobility": {
+      "public_transport_coverage_score": 9.3,
+      "summary": "Dense national rail and strong city transit; frequent intercity services."
+    },
+    "traveler_experience": {
+      "hospitality_score": 8.0,
+      "solo_travel_safety_score": 9.0,
+      "lgbtq_safety_score": 9.0,
+      "key_activity_categories": [
+        "culture",
+        "history",
+        "city breaks",
+        "nature",
+        "festivals"
+      ]
+    },
+    "indices_and_benchmarks": {
+      "human_development_index": 0.94,
+      "global_peace_index_rank": 19,
+      "cost_of_living_index": 69.0,
+      "climate_risk_index": 25,
+      "tourism_competitiveness_index_rank": 5
+    }
+  }
+}

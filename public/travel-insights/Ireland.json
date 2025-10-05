@@ -1,0 +1,150 @@
+{
+  "country": "Ireland",
+  "tier1": {
+    "safety_and_security": {
+      "petty_theft_rate": 2.6,
+      "violent_crime_rate": 0.5,
+      "safety_perception_score": 8.7,
+      "summary": "Safe; occasional pickpocketing in busy nightlife/city areas."
+    },
+    "road_safety": {
+      "accidents_per_100k": 3.0,
+      "driving_conditions_score": 8.4,
+      "summary": "Good roads; drive on the left; rural roads can be narrow."
+    },
+    "weather_and_climate": {
+      "temperature_celsius_avg": {
+        "jan": 5,
+        "feb": 5,
+        "mar": 7,
+        "apr": 8,
+        "may": 11,
+        "jun": 14,
+        "jul": 16,
+        "aug": 16,
+        "sep": 14,
+        "oct": 11,
+        "nov": 8,
+        "dec": 6
+      },
+      "rainfall_mm_avg": {
+        "jan": 90,
+        "feb": 70,
+        "mar": 70,
+        "apr": 60,
+        "may": 60,
+        "jun": 70,
+        "jul": 70,
+        "aug": 80,
+        "sep": 90,
+        "oct": 100,
+        "nov": 100,
+        "dec": 100
+      },
+      "daylight_hours_avg": {
+        "jan": 8,
+        "feb": 9,
+        "mar": 11,
+        "apr": 13,
+        "may": 15,
+        "jun": 17,
+        "jul": 16,
+        "aug": 15,
+        "sep": 13,
+        "oct": 11,
+        "nov": 9,
+        "dec": 8
+      },
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "July",
+        "August",
+        "September"
+      ]
+    },
+    "costs_and_budgeting": {
+      "accommodation_eur": {
+        "budget_hostel_range": [
+          25,
+          40
+        ],
+        "mid_range_hotel_range": [
+          100,
+          160
+        ]
+      },
+      "meals_eur": {
+        "cheap_local_meal_range": [
+          14,
+          20
+        ],
+        "mid_range_restaurant_for_two_range": [
+          60,
+          90
+        ]
+      },
+      "public_transport_eur": {
+        "urban_ticket": 2.5,
+        "intercity_ticket_range": [
+          15,
+          45
+        ]
+      },
+      "taxi_uber_15min_range_eur": [
+        18,
+        25
+      ]
+    },
+    "travel_practicalities": {
+      "visa_requirements": "EU/EEA citizens exempt; others may require visa.",
+      "languages": {
+        "main_language": "English/Irish",
+        "english_proficiency_index": 0.99
+      }
+    }
+  },
+  "tier2": {
+    "costs_and_budgeting": {
+      "attractions_museum_entry_avg_eur": 12
+    },
+    "travel_practicalities": {
+      "internet_sim": {
+        "availability": "high",
+        "average_cost_range_eur": [
+          10,
+          15
+        ],
+        "data_allowance_gb": 10
+      },
+      "currency_info": {
+        "currency": "EUR",
+        "exchange_rate_to_eur": 1.0,
+        "card_acceptance_score": 9.6
+      }
+    },
+    "infrastructure_and_mobility": {
+      "public_transport_coverage_score": 8.3,
+      "summary": "Good city transport; intercity buses strong; rail improving."
+    },
+    "traveler_experience": {
+      "hospitality_score": 9.0,
+      "solo_travel_safety_score": 8.8,
+      "lgbtq_safety_score": 9.4,
+      "key_activity_categories": [
+        "culture",
+        "nature",
+        "pubs",
+        "city breaks",
+        "road trips"
+      ]
+    },
+    "indices_and_benchmarks": {
+      "human_development_index": 0.95,
+      "global_peace_index_rank": 3,
+      "cost_of_living_index": 82.0,
+      "climate_risk_index": 26,
+      "tourism_competitiveness_index_rank": 22
+    }
+  }
+}

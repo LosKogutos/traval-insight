@@ -1,0 +1,148 @@
+{
+  "country": "Slovakia",
+  "tier1": {
+    "safety_and_security": {
+      "petty_theft_rate": 2.6,
+      "violent_crime_rate": 0.4,
+      "safety_perception_score": 8.5,
+      "summary": "Safe overall; petty theft risk in crowded tourist spots."
+    },
+    "road_safety": {
+      "accidents_per_100k": 4.6,
+      "driving_conditions_score": 8.1,
+      "summary": "Highways improving; mountain roads require caution in winter."
+    },
+    "weather_and_climate": {
+      "temperature_celsius_avg": {
+        "jan": -1,
+        "feb": 0,
+        "mar": 5,
+        "apr": 10,
+        "may": 15,
+        "jun": 19,
+        "jul": 21,
+        "aug": 21,
+        "sep": 16,
+        "oct": 10,
+        "nov": 4,
+        "dec": 0
+      },
+      "rainfall_mm_avg": {
+        "jan": 35,
+        "feb": 35,
+        "mar": 40,
+        "apr": 50,
+        "may": 70,
+        "jun": 85,
+        "jul": 80,
+        "aug": 70,
+        "sep": 55,
+        "oct": 45,
+        "nov": 45,
+        "dec": 40
+      },
+      "daylight_hours_avg": {
+        "jan": 8,
+        "feb": 9,
+        "mar": 11,
+        "apr": 13,
+        "may": 15,
+        "jun": 16,
+        "jul": 16,
+        "aug": 15,
+        "sep": 13,
+        "oct": 11,
+        "nov": 9,
+        "dec": 8
+      },
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "September"
+      ]
+    },
+    "costs_and_budgeting": {
+      "accommodation_eur": {
+        "budget_hostel_range": [
+          12,
+          22
+        ],
+        "mid_range_hotel_range": [
+          55,
+          95
+        ]
+      },
+      "meals_eur": {
+        "cheap_local_meal_range": [
+          8,
+          12
+        ],
+        "mid_range_restaurant_for_two_range": [
+          35,
+          55
+        ]
+      },
+      "public_transport_eur": {
+        "urban_ticket": 1.2,
+        "intercity_ticket_range": [
+          8,
+          25
+        ]
+      },
+      "taxi_uber_15min_range_eur": [
+        8,
+        14
+      ]
+    },
+    "travel_practicalities": {
+      "visa_requirements": "Schengen visa required for non-EU/EEA citizens.",
+      "languages": {
+        "main_language": "Slovak",
+        "english_proficiency_index": 0.6
+      }
+    }
+  },
+  "tier2": {
+    "costs_and_budgeting": {
+      "attractions_museum_entry_avg_eur": 7
+    },
+    "travel_practicalities": {
+      "internet_sim": {
+        "availability": "high",
+        "average_cost_range_eur": [
+          5,
+          10
+        ],
+        "data_allowance_gb": 10
+      },
+      "currency_info": {
+        "currency": "EUR",
+        "exchange_rate_to_eur": 1.0,
+        "card_acceptance_score": 9.1
+      }
+    },
+    "infrastructure_and_mobility": {
+      "public_transport_coverage_score": 8.2,
+      "summary": "Decent intercity rail/bus; good urban transit in Bratislava."
+    },
+    "traveler_experience": {
+      "hospitality_score": 8.2,
+      "solo_travel_safety_score": 8.6,
+      "lgbtq_safety_score": 7.6,
+      "key_activity_categories": [
+        "mountains",
+        "castles",
+        "nature",
+        "city breaks",
+        "thermal spas"
+      ]
+    },
+    "indices_and_benchmarks": {
+      "human_development_index": 0.86,
+      "global_peace_index_rank": 27,
+      "cost_of_living_index": 51.0,
+      "climate_risk_index": 46,
+      "tourism_competitiveness_index_rank": 33
+    }
+  }
+}

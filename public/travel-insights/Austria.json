@@ -1,0 +1,148 @@
+{
+  "country": "Austria",
+  "tier1": {
+    "safety_and_security": {
+      "petty_theft_rate": 2.2,
+      "violent_crime_rate": 0.3,
+      "safety_perception_score": 9.0,
+      "summary": "Very safe; low violent crime; petty theft possible around attractions."
+    },
+    "road_safety": {
+      "accidents_per_100k": 3.0,
+      "driving_conditions_score": 9.0,
+      "summary": "Excellent highways; alpine roads require seasonal caution."
+    },
+    "weather_and_climate": {
+      "temperature_celsius_avg": {
+        "jan": 0,
+        "feb": 2,
+        "mar": 6,
+        "apr": 10,
+        "may": 15,
+        "jun": 18,
+        "jul": 20,
+        "aug": 20,
+        "sep": 16,
+        "oct": 11,
+        "nov": 6,
+        "dec": 2
+      },
+      "rainfall_mm_avg": {
+        "jan": 45,
+        "feb": 45,
+        "mar": 50,
+        "apr": 65,
+        "may": 85,
+        "jun": 95,
+        "jul": 90,
+        "aug": 85,
+        "sep": 65,
+        "oct": 55,
+        "nov": 55,
+        "dec": 55
+      },
+      "daylight_hours_avg": {
+        "jan": 8,
+        "feb": 9,
+        "mar": 11,
+        "apr": 13,
+        "may": 15,
+        "jun": 16,
+        "jul": 16,
+        "aug": 15,
+        "sep": 13,
+        "oct": 11,
+        "nov": 9,
+        "dec": 8
+      },
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "September"
+      ]
+    },
+    "costs_and_budgeting": {
+      "accommodation_eur": {
+        "budget_hostel_range": [
+          22,
+          35
+        ],
+        "mid_range_hotel_range": [
+          90,
+          140
+        ]
+      },
+      "meals_eur": {
+        "cheap_local_meal_range": [
+          12,
+          18
+        ],
+        "mid_range_restaurant_for_two_range": [
+          55,
+          85
+        ]
+      },
+      "public_transport_eur": {
+        "urban_ticket": 2.4,
+        "intercity_ticket_range": [
+          15,
+          60
+        ]
+      },
+      "taxi_uber_15min_range_eur": [
+        18,
+        28
+      ]
+    },
+    "travel_practicalities": {
+      "visa_requirements": "Schengen visa required for non-EU/EEA citizens.",
+      "languages": {
+        "main_language": "German",
+        "english_proficiency_index": 0.73
+      }
+    }
+  },
+  "tier2": {
+    "costs_and_budgeting": {
+      "attractions_museum_entry_avg_eur": 12
+    },
+    "travel_practicalities": {
+      "internet_sim": {
+        "availability": "high",
+        "average_cost_range_eur": [
+          8,
+          15
+        ],
+        "data_allowance_gb": 10
+      },
+      "currency_info": {
+        "currency": "EUR",
+        "exchange_rate_to_eur": 1.0,
+        "card_acceptance_score": 9.6
+      }
+    },
+    "infrastructure_and_mobility": {
+      "public_transport_coverage_score": 9.2,
+      "summary": "Reliable intercity rail and city transit; alpine regions well-connected."
+    },
+    "traveler_experience": {
+      "hospitality_score": 8.6,
+      "solo_travel_safety_score": 9.2,
+      "lgbtq_safety_score": 9.1,
+      "key_activity_categories": [
+        "culture",
+        "classical music",
+        "mountains",
+        "skiing",
+        "city breaks"
+      ]
+    },
+    "indices_and_benchmarks": {
+      "human_development_index": 0.95,
+      "global_peace_index_rank": 5,
+      "cost_of_living_index": 75.0,
+      "climate_risk_index": 31,
+      "tourism_competitiveness_index_rank": 6
+    }
+  }
+}

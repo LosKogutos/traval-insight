@@ -1,0 +1,148 @@
+{
+  "country": "Hungary",
+  "tier1": {
+    "safety_and_security": {
+      "petty_theft_rate": 3.0,
+      "violent_crime_rate": 0.4,
+      "safety_perception_score": 8.2,
+      "summary": "Generally safe; scams/petty theft in touristy areas of Budapest."
+    },
+    "road_safety": {
+      "accidents_per_100k": 5.3,
+      "driving_conditions_score": 8.0,
+      "summary": "Good main roads; secondary roads vary; winters can be icy."
+    },
+    "weather_and_climate": {
+      "temperature_celsius_avg": {
+        "jan": 0,
+        "feb": 2,
+        "mar": 7,
+        "apr": 12,
+        "may": 17,
+        "jun": 20,
+        "jul": 22,
+        "aug": 22,
+        "sep": 18,
+        "oct": 12,
+        "nov": 6,
+        "dec": 2
+      },
+      "rainfall_mm_avg": {
+        "jan": 35,
+        "feb": 30,
+        "mar": 35,
+        "apr": 45,
+        "may": 60,
+        "jun": 70,
+        "jul": 60,
+        "aug": 50,
+        "sep": 45,
+        "oct": 40,
+        "nov": 45,
+        "dec": 40
+      },
+      "daylight_hours_avg": {
+        "jan": 8,
+        "feb": 9,
+        "mar": 11,
+        "apr": 13,
+        "may": 15,
+        "jun": 16,
+        "jul": 16,
+        "aug": 14,
+        "sep": 12,
+        "oct": 11,
+        "nov": 9,
+        "dec": 8
+      },
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "September"
+      ]
+    },
+    "costs_and_budgeting": {
+      "accommodation_eur": {
+        "budget_hostel_range": [
+          12,
+          22
+        ],
+        "mid_range_hotel_range": [
+          55,
+          95
+        ]
+      },
+      "meals_eur": {
+        "cheap_local_meal_range": [
+          8,
+          12
+        ],
+        "mid_range_restaurant_for_two_range": [
+          35,
+          55
+        ]
+      },
+      "public_transport_eur": {
+        "urban_ticket": 1.2,
+        "intercity_ticket_range": [
+          8,
+          25
+        ]
+      },
+      "taxi_uber_15min_range_eur": [
+        8,
+        14
+      ]
+    },
+    "travel_practicalities": {
+      "visa_requirements": "Schengen visa required for non-EU/EEA citizens.",
+      "languages": {
+        "main_language": "Hungarian",
+        "english_proficiency_index": 0.61
+      }
+    }
+  },
+  "tier2": {
+    "costs_and_budgeting": {
+      "attractions_museum_entry_avg_eur": 8
+    },
+    "travel_practicalities": {
+      "internet_sim": {
+        "availability": "high",
+        "average_cost_range_eur": [
+          5,
+          10
+        ],
+        "data_allowance_gb": 10
+      },
+      "currency_info": {
+        "currency": "HUF",
+        "exchange_rate_to_eur": 0.0025,
+        "card_acceptance_score": 9.0
+      }
+    },
+    "infrastructure_and_mobility": {
+      "public_transport_coverage_score": 8.6,
+      "summary": "Good intercity rail/bus; extensive transit network in Budapest."
+    },
+    "traveler_experience": {
+      "hospitality_score": 8.4,
+      "solo_travel_safety_score": 8.5,
+      "lgbtq_safety_score": 7.0,
+      "key_activity_categories": [
+        "thermal baths",
+        "city breaks",
+        "Danube",
+        "wine regions",
+        "culture"
+      ]
+    },
+    "indices_and_benchmarks": {
+      "human_development_index": 0.86,
+      "global_peace_index_rank": 23,
+      "cost_of_living_index": 47.0,
+      "climate_risk_index": 43,
+      "tourism_competitiveness_index_rank": 41
+    }
+  }
+}

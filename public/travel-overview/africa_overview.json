@@ -1,0 +1,552 @@
+{
+  "countries": [
+    {
+      "name": "Algeria",
+      "best_months_to_visit": [
+        "April",
+        "May",
+        "September",
+        "October"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Egypt",
+      "best_months_to_visit": [
+        "October",
+        "November",
+        "February",
+        "March",
+        "April"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Libya",
+      "best_months_to_visit": [
+        "March",
+        "April",
+        "October",
+        "November"
+      ],
+      "currently_dont_go": true
+    },
+    {
+      "name": "Morocco",
+      "best_months_to_visit": [
+        "April",
+        "May",
+        "September",
+        "October"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Tunisia",
+      "best_months_to_visit": [
+        "April",
+        "May",
+        "June",
+        "September",
+        "October"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Sudan",
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February"
+      ],
+      "currently_dont_go": true
+    },
+    {
+      "name": "Benin",
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Burkina Faso",
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January"
+      ],
+      "currently_dont_go": true
+    },
+    {
+      "name": "Cabo Verde",
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February",
+        "March"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Côte d’Ivoire",
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "The Gambia",
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February",
+        "March"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Ghana",
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Guinea",
+      "best_months_to_visit": [
+        "December",
+        "January",
+        "February"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Guinea-Bissau",
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Liberia",
+      "best_months_to_visit": [
+        "December",
+        "January",
+        "February"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Mali",
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February"
+      ],
+      "currently_dont_go": true
+    },
+    {
+      "name": "Mauritania",
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Niger",
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Nigeria",
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Senegal",
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February",
+        "March"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Sierra Leone",
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Togo",
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Cameroon",
+      "best_months_to_visit": [
+        "December",
+        "January",
+        "February"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Central African Republic",
+      "best_months_to_visit": [
+        "December",
+        "January",
+        "February"
+      ],
+      "currently_dont_go": true
+    },
+    {
+      "name": "Chad",
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Democratic Republic of the Congo",
+      "best_months_to_visit": [
+        "July",
+        "August",
+        "September"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Equatorial Guinea",
+      "best_months_to_visit": [
+        "June",
+        "July",
+        "August"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Gabon",
+      "best_months_to_visit": [
+        "June",
+        "July",
+        "August"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Republic of the Congo",
+      "best_months_to_visit": [
+        "June",
+        "July",
+        "August"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "São Tomé and Príncipe",
+      "best_months_to_visit": [
+        "June",
+        "July",
+        "August"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Burundi",
+      "best_months_to_visit": [
+        "June",
+        "July",
+        "August",
+        "September"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Djibouti",
+      "best_months_to_visit": [
+        "December",
+        "January",
+        "February",
+        "March"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Eritrea",
+      "best_months_to_visit": [
+        "October",
+        "November",
+        "February",
+        "March"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Ethiopia",
+      "best_months_to_visit": [
+        "October",
+        "November",
+        "December",
+        "January",
+        "February",
+        "March"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Kenya",
+      "best_months_to_visit": [
+        "January",
+        "February",
+        "June",
+        "July",
+        "August",
+        "September"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Rwanda",
+      "best_months_to_visit": [
+        "June",
+        "July",
+        "August",
+        "September",
+        "December",
+        "January",
+        "February"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Somalia",
+      "best_months_to_visit": [
+        "December",
+        "January",
+        "February",
+        "March"
+      ],
+      "currently_dont_go": true
+    },
+    {
+      "name": "South Sudan",
+      "best_months_to_visit": [
+        "December",
+        "January",
+        "February",
+        "March"
+      ],
+      "currently_dont_go": true
+    },
+    {
+      "name": "Tanzania",
+      "best_months_to_visit": [
+        "January",
+        "February",
+        "June",
+        "July",
+        "August",
+        "September"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Uganda",
+      "best_months_to_visit": [
+        "December",
+        "January",
+        "February",
+        "June",
+        "July",
+        "August",
+        "September"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Angola",
+      "best_months_to_visit": [
+        "June",
+        "July",
+        "August",
+        "September"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Botswana",
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "July",
+        "August",
+        "September"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Eswatini",
+      "best_months_to_visit": [
+        "April",
+        "May",
+        "September",
+        "October"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Lesotho",
+      "best_months_to_visit": [
+        "October",
+        "November",
+        "March",
+        "April"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Madagascar",
+      "best_months_to_visit": [
+        "April",
+        "May",
+        "September",
+        "October"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Malawi",
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "September",
+        "October"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Mauritius",
+      "best_months_to_visit": [
+        "April",
+        "May",
+        "September",
+        "October"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Mozambique",
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "September",
+        "October"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Namibia",
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Seychelles",
+      "best_months_to_visit": [
+        "April",
+        "May",
+        "September",
+        "October"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "South Africa",
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Zambia",
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "July",
+        "August"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Zimbabwe",
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "July",
+        "August",
+        "September"
+      ],
+      "currently_dont_go": false
+    }
+  ],
+  "definitions": {
+    "best_months_to_visit": "Months with the most favorable weather and full accessibility to attractions/services, enabling comfortable, safe, and enjoyable travel (often aligning with peak season).",
+    "currently_dont_go": "True when broad, current government advisories strongly discourage travel due to war, severe unrest, major disaster impacts, or comparable risks."
+  },
+  "notes": "Month choices prioritize mild temperatures, lower rainfall, and avoidance of extreme conditions. Country-wide generalizations; regional exceptions apply."
+}

@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import * as L from 'leaflet';
-import { Observable, from } from 'rxjs';
+import { Observable, catchError, from, map, of } from 'rxjs';
 import { forkJoin } from 'rxjs';
 
 @Component({
@@ -18,6 +18,7 @@ export class TravelMapComponent implements AfterViewInit, OnDestroy {
   private http = inject(HttpClient);
 
   private map!: L.Map;
+  private countriesLayer!: L.GeoJSON;
 
   // 1) Formatery (PL locale, spoko też dla EN — lub podmień 'pl-PL' na inne)
   private readonly intFmt = new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 0 });
@@ -25,6 +26,13 @@ export class TravelMapComponent implements AfterViewInit, OnDestroy {
 
   private countryPropsByIso3 = new Map<string, NEProps>();
 
+  private nameToIso3 = new Map<string, string>();              // "Poland" -> "POL"
+  private overviewByIso3 = new Map<string, OverviewCountry>(); // "POL"   -> { ... }
+  private overviewAll: OverviewCountry[] = [];
+
+  private legendButtonControl?: L.Control;
+  private legendBoxControl?: L.Control;
+  private legendOpen = false;
 
   ngAfterViewInit(): void {
     this.map = L.map(this.mapEl.nativeElement, { worldCopyJump: true })
@@ -34,6 +42,8 @@ export class TravelMapComponent implements AfterViewInit, OnDestroy {
       attribution: '&copy; OpenStreetMap contributors'
     }).addTo(this.map);
 
+    this.addLegendControls();
+
     this.http.get<GeoJSON.FeatureCollection>('/ne_50m_admin_0_countries.json')
       .subscribe(world => {
         (world.features as any[]).forEach(f => {
@@ -41,7 +51,21 @@ export class TravelMapComponent implements AfterViewInit, OnDestroy {
           if (iso) this.countryPropsByIso3.set(iso, f.properties);
         });
 
-        L.geoJSON(world, {
+        (this.nameToIso3.clear(), this.countryPropsByIso3.forEach((props, iso) => {
+          const names = [
+            props.NAME_EN, props.ADMIN, props.NAME_LONG, props.NAME,
+            // popularne aliasy/skrótowce – im więcej tym lepiej:
+            (props as any).BRK_NAME, (props as any).ABBREV
+          ].filter(Boolean) as string[];
+
+          names.forEach(n => this.nameToIso3.set(n.toLowerCase(), iso));
+        }));
+
+        this.loadAllOverviews().subscribe(() => {
+          this.applyOverviewStyling();
+        });
+
+        this.countriesLayer = L.geoJSON(world, {
           style: () => ({
             color: '#333',
             weight: 0.8,
@@ -142,6 +166,13 @@ export class TravelMapComponent implements AfterViewInit, OnDestroy {
   `;
   }
 
+  private loadJsonOrNull<T>(url: string): Observable<T | null> {
+    const abs = new URL(url, document.baseURI).toString();
+    return from(fetch(abs).then(r => r.ok ? r.json() : null)).pipe(
+      catchError(() => of(null))
+    );
+  }
+
   private fetchCountryDetailsByIso3(iso3?: string): Observable<CountryApi> {
     if (!iso3) {
       return from(Promise.reject(new Error('Missing ISO3')));
@@ -152,6 +183,39 @@ export class TravelMapComponent implements AfterViewInit, OnDestroy {
       fetch(url).then(r => {
         if (!r.ok) throw new Error(`Failed to load ${url}: ${r.status} ${r.statusText}`);
         return r.json() as Promise<CountryApi>;
+      })
+    );
+  }
+
+  private loadAllOverviews(): Observable<void> {
+    const urls = [
+      'travel-overview/africa_overview.json',
+      'travel-overview/asia_overview.json',
+      'travel-overview/europe_overview.json',
+      'travel-overview/north_america_overview.json',
+      'travel-overview/oceania_overview.json',
+      'travel-overview/south_america_overview.json',
+    ];
+
+    const reqs = urls.map(u => this.loadJsonOrNull<OverviewFile>(u));
+    return forkJoin(reqs).pipe(
+      map(files => {
+        this.overviewAll = [];
+        this.overviewByIso3.clear();
+
+        files.filter(Boolean).forEach(file => {
+          file!.countries.forEach(c => {
+            this.overviewAll.push(c);
+            const iso = this.nameToIso3.get((c.name || '').toLowerCase());
+            if (iso) {
+              // jeśli pojawi się duplikat kontynentalny – ostatni wygrywa (OK na hackathon)
+              this.overviewByIso3.set(iso, c);
+            } else {
+              // brak dopasowania nazwy – zostawiamy ślad w konsoli
+              console.warn('[overview] no ISO match for', c.name);
+            }
+          });
+        });
       })
     );
   }
@@ -168,14 +232,115 @@ export class TravelMapComponent implements AfterViewInit, OnDestroy {
     );
   }
 
-  // 3) Helper: budowa linku do Wikidata (jeśli WIKIDATAID istnieje)
-  private wikidataUrl(p: NEProps): string | null {
-    if (!p.WIKIDATAID) return null;
-    // WIKIDATAID np. "Q36"
-    return `https://www.wikidata.org/wiki/${p.WIKIDATAID}`;
+  private currentMonthName(): string {
+    return new Intl.DateTimeFormat('en-US', { month: 'long' }).format(new Date());
+  }
+
+  // kolor na podstawie overview + reguł
+  private colorForIso3(iso3: string): string {
+    const ov = this.overviewByIso3.get(iso3);
+    if (!ov) return '#e0e0e0'; // brak danych -> szary
+
+    if (ov.currently_dont_go) return '#e74c3c'; // czerwony
+
+    const month = this.currentMonthName();
+    const list = ov.best_months_to_visit ?? [];
+    if (!ov.currently_dont_go && list.includes(month)) return '#2ecc71'; // zielony
+
+    return '#e0e0e0'; // default: szary
+  }
+
+  // zastosuj kolorowanie do istniejącej warstwy krajów
+  private applyOverviewStyling(): void {
+    if (!this.countriesLayer) return;
+    this.countriesLayer.eachLayer((layer: any) => {
+      const f = layer.feature as any;
+      const iso3 = (f?.properties?.ISO_A3 ?? '').toUpperCase();
+      const fill = this.colorForIso3(iso3);
+      (layer as L.Path).setStyle({ fillColor: fill });
+    });
   }
 
   // 4) Główny generator HTML popupu
+  private addLegendControls() {
+    // 1) przycisk
+    const Btn = L.Control.extend({
+      onAdd: () => {
+        const container = L.DomUtil.create('div', 'leaflet-control ti-legend-btn');
+        const btn = L.DomUtil.create('button', '', container);
+        btn.setAttribute('type', 'button');
+        btn.setAttribute('title', 'Show color meaning');
+        btn.innerText = 'i';
+        // nie przepuszczaj scrolli/klików do mapy
+        L.DomEvent.disableClickPropagation(container);
+        L.DomEvent.disableScrollPropagation(container);
+        btn.addEventListener('click', () => this.toggleLegend());
+        return container;
+      },
+      onRemove: () => { }
+    });
+    this.legendButtonControl = new Btn({ position: 'topright' }).addTo(this.map);
+
+    // 2) box (tworzymy, ale nie dodajemy jeszcze do mapy)
+    const Box = L.Control.extend({
+      onAdd: () => {
+        const container = L.DomUtil.create('div', 'leaflet-control ti-legend-box');
+        container.innerHTML = this.buildLegendHtml();
+        L.DomEvent.disableClickPropagation(container);
+        L.DomEvent.disableScrollPropagation(container);
+        return container;
+      },
+      onRemove: () => { }
+    });
+    this.legendBoxControl = new Box({ position: 'topright' });
+  }
+
+  private toggleLegend() {
+    if (!this.legendBoxControl) return;
+    if (this.legendOpen) {
+      this.legendBoxControl.remove();
+    } else {
+      this.legendBoxControl.addTo(this.map);
+    }
+    this.legendOpen = !this.legendOpen;
+  }
+
+  private buildLegendHtml(): string {
+    // Dopasowane do Twojego kolorowania: Green = recommended now, Red = don't go
+    return `
+    <div class="ti-legend-content">
+      <div class="ti-legend-section">
+        <h4><span class="ti-legend-chip" style="background:#2ecc71"></span>Green — Recommended now</h4>
+        <div>A country is recommended to visit when currently the weather is most comfortable and the country is easiest and most enjoyable to explore, even if that coincides with higher visitor numbers or prices.</div>
+        <div style="margin-top:6px;"><b>Criteria</b></div>
+        <ul>
+          <li>Pleasant Climate – Mild or warm temperatures, low humidity, and minimal rainfall or storm risk.</li>
+          <li>Full Accessibility – Tourist attractions, transport, accommodations, and natural areas are open and fully operational.</li>
+          <li>Vibrant Experience – The destination is active, scenic, and culturally engaging; typically coinciding with the peak season.</li>
+          <li>Avoidance of Negative Conditions – Excludes months with extreme heat, monsoon, snowstorms, natural disasters, or significant service closures.</li>
+        </ul>
+      </div>
+
+      <div class="ti-legend-section">
+        <h4><span class="ti-legend-chip" style="background:#e74c3c"></span>Red — Don’t go</h4>
+        <div>A country is marked as “don’t go” when there’s a clear, credible reason that it’s unsafe or heavily disrupted for travelers at the moment.</div>
+        <div style="margin-top:6px;"><b>Criteria</b></div>
+        <ul>
+          <li>Armed conflict or war</li>
+          <li>Severe political unrest or widespread violence</li>
+          <li>Major natural disaster impacts (earthquakes, hurricanes, wildfires, flooding)</li>
+          <li>Severe health risks or epidemics</li>
+          <li>Official “Do Not Travel” advisories issued by multiple national governments</li>
+        </ul>
+      </div>
+
+      <div class="ti-legend-note">
+        Colors are indicative and generalized at country level; regional differences may apply.
+      </div>
+    </div>
+  `;
+  }
+
   private buildHeaderHtml(p: NEProps): string {
     const name = this.localizedName(p);
     const isoA3 = p.ISO_A3 ?? '—', isoA2 = p.ISO_A2 ?? '—', isoN3 = p.ISO_N3 ?? '—';

@@ -1,0 +1,151 @@
+{
+  "country": "Thailand",
+  "tier1": {
+    "safety_and_security": {
+      "petty_theft_rate": 3.5,
+      "violent_crime_rate": 0.5,
+      "safety_perception_score": 8.1,
+      "summary": "Generally safe; scams and petty theft in tourist hotspots; nightlife areas require awareness."
+    },
+    "road_safety": {
+      "accidents_per_100k": 9.0,
+      "driving_conditions_score": 6.5,
+      "summary": "Road safety challenges; avoid night driving; heavy scooter traffic in islands."
+    },
+    "weather_and_climate": {
+      "temperature_celsius_avg": {
+        "jan": 27,
+        "feb": 29,
+        "mar": 31,
+        "apr": 32,
+        "may": 32,
+        "jun": 31,
+        "jul": 31,
+        "aug": 31,
+        "sep": 30,
+        "oct": 29,
+        "nov": 29,
+        "dec": 28
+      },
+      "rainfall_mm_avg": {
+        "jan": 10,
+        "feb": 20,
+        "mar": 30,
+        "apr": 60,
+        "may": 200,
+        "jun": 180,
+        "jul": 170,
+        "aug": 200,
+        "sep": 300,
+        "oct": 240,
+        "nov": 60,
+        "dec": 20
+      },
+      "daylight_hours_avg": {
+        "jan": 11.5,
+        "feb": 11.9,
+        "mar": 12.1,
+        "apr": 12.4,
+        "may": 12.7,
+        "jun": 12.8,
+        "jul": 12.6,
+        "aug": 12.4,
+        "sep": 12.2,
+        "oct": 11.9,
+        "nov": 11.6,
+        "dec": 11.4
+      },
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February",
+        "March"
+      ]
+    },
+    "costs_and_budgeting": {
+      "accommodation_eur": {
+        "budget_hostel_range": [
+          6,
+          12
+        ],
+        "mid_range_hotel_range": [
+          30,
+          70
+        ]
+      },
+      "meals_eur": {
+        "cheap_local_meal_range": [
+          2,
+          4
+        ],
+        "mid_range_restaurant_for_two_range": [
+          15,
+          30
+        ]
+      },
+      "public_transport_eur": {
+        "urban_ticket": 0.9,
+        "intercity_ticket_range": [
+          5,
+          20
+        ]
+      },
+      "taxi_uber_15min_range_eur": [
+        4,
+        8
+      ]
+    },
+    "travel_practicalities": {
+      "visa_requirements": "Visa-exempt/visa-on-arrival for many passports; others require tourist visa.",
+      "languages": {
+        "main_language": "Thai",
+        "english_proficiency_index": 0.36
+      }
+    }
+  },
+  "tier2": {
+    "costs_and_budgeting": {
+      "attractions_museum_entry_avg_eur": 5
+    },
+    "travel_practicalities": {
+      "internet_sim": {
+        "availability": "high",
+        "average_cost_range_eur": [
+          5,
+          10
+        ],
+        "data_allowance_gb": 15
+      },
+      "currency_info": {
+        "currency": "THB",
+        "exchange_rate_to_eur": 0.026,
+        "card_acceptance_score": 8.8
+      }
+    },
+    "infrastructure_and_mobility": {
+      "public_transport_coverage_score": 7.8,
+      "summary": "Strong intercity buses, trains improving; good urban transit in Bangkok."
+    },
+    "traveler_experience": {
+      "hospitality_score": 9.2,
+      "solo_travel_safety_score": 8.6,
+      "lgbtq_safety_score": 8.2,
+      "key_activity_categories": [
+        "beaches",
+        "islands",
+        "food",
+        "temples",
+        "nightlife",
+        "markets"
+      ]
+    },
+    "indices_and_benchmarks": {
+      "human_development_index": 0.8,
+      "global_peace_index_rank": 92,
+      "cost_of_living_index": 38.0,
+      "climate_risk_index": 9,
+      "tourism_competitiveness_index_rank": 36
+    }
+  }
+}

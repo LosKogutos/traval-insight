@@ -1,0 +1,150 @@
+{
+  "country": "Brazil",
+  "tier1": {
+    "safety_and_security": {
+      "petty_theft_rate": 5.0,
+      "violent_crime_rate": 2.0,
+      "safety_perception_score": 6.5,
+      "summary": "Petty theft and scams common; avoid unsafe areas especially at night."
+    },
+    "road_safety": {
+      "accidents_per_100k": 18.0,
+      "driving_conditions_score": 7.0,
+      "summary": "Road conditions vary; drive cautiously; public transport reliable in cities."
+    },
+    "weather_and_climate": {
+      "temperature_celsius_avg": {
+        "jan": 26,
+        "feb": 26,
+        "mar": 26,
+        "apr": 25,
+        "may": 24,
+        "jun": 22,
+        "jul": 22,
+        "aug": 23,
+        "sep": 24,
+        "oct": 25,
+        "nov": 26,
+        "dec": 26
+      },
+      "rainfall_mm_avg": {
+        "jan": 180,
+        "feb": 160,
+        "mar": 140,
+        "apr": 80,
+        "may": 60,
+        "jun": 40,
+        "jul": 30,
+        "aug": 40,
+        "sep": 60,
+        "oct": 100,
+        "nov": 130,
+        "dec": 160
+      },
+      "daylight_hours_avg": {
+        "jan": 13,
+        "feb": 12.5,
+        "mar": 12,
+        "apr": 11.5,
+        "may": 11,
+        "jun": 11,
+        "jul": 11,
+        "aug": 11.5,
+        "sep": 12,
+        "oct": 12.5,
+        "nov": 13,
+        "dec": 13
+      },
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "July",
+        "August",
+        "September"
+      ]
+    },
+    "costs_and_budgeting": {
+      "accommodation_eur": {
+        "budget_hostel_range": [
+          8,
+          18
+        ],
+        "mid_range_hotel_range": [
+          40,
+          80
+        ]
+      },
+      "meals_eur": {
+        "cheap_local_meal_range": [
+          5,
+          9
+        ],
+        "mid_range_restaurant_for_two_range": [
+          25,
+          45
+        ]
+      },
+      "public_transport_eur": {
+        "urban_ticket": 1.0,
+        "intercity_ticket_range": [
+          10,
+          40
+        ]
+      },
+      "taxi_uber_15min_range_eur": [
+        6,
+        12
+      ]
+    },
+    "travel_practicalities": {
+      "visa_requirements": "Visa-free for many countries; electronic visa for some nationalities.",
+      "languages": {
+        "main_language": "Portuguese",
+        "english_proficiency_index": 0.52
+      }
+    }
+  },
+  "tier2": {
+    "costs_and_budgeting": {
+      "attractions_museum_entry_avg_eur": 5
+    },
+    "travel_practicalities": {
+      "internet_sim": {
+        "availability": "high",
+        "average_cost_range_eur": [
+          5,
+          10
+        ],
+        "data_allowance_gb": 10
+      },
+      "currency_info": {
+        "currency": "BRL",
+        "exchange_rate_to_eur": 0.18,
+        "card_acceptance_score": 8.8
+      }
+    },
+    "infrastructure_and_mobility": {
+      "public_transport_coverage_score": 8.0,
+      "summary": "Good city transit; long distances covered by flights and buses."
+    },
+    "traveler_experience": {
+      "hospitality_score": 9.0,
+      "solo_travel_safety_score": 7.0,
+      "lgbtq_safety_score": 8.0,
+      "key_activity_categories": [
+        "beaches",
+        "festivals",
+        "nature",
+        "culture",
+        "Amazon"
+      ]
+    },
+    "indices_and_benchmarks": {
+      "human_development_index": 0.76,
+      "global_peace_index_rank": 130,
+      "cost_of_living_index": 40.0,
+      "climate_risk_index": 60,
+      "tourism_competitiveness_index_rank": 27
+    }
+  }
+}

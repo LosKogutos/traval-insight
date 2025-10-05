@@ -1,0 +1,150 @@
+{
+  "country": "United States",
+  "tier1": {
+    "safety_and_security": {
+      "petty_theft_rate": 3.0,
+      "violent_crime_rate": 0.6,
+      "safety_perception_score": 7.8,
+      "summary": "Petty theft and car break-ins possible in major cities; avoid unsafe neighborhoods."
+    },
+    "road_safety": {
+      "accidents_per_100k": 10.0,
+      "driving_conditions_score": 8.5,
+      "summary": "Excellent highways; vast distances; drive defensively."
+    },
+    "weather_and_climate": {
+      "temperature_celsius_avg": {
+        "jan": 2,
+        "feb": 4,
+        "mar": 8,
+        "apr": 13,
+        "may": 18,
+        "jun": 23,
+        "jul": 26,
+        "aug": 25,
+        "sep": 21,
+        "oct": 15,
+        "nov": 9,
+        "dec": 4
+      },
+      "rainfall_mm_avg": {
+        "jan": 70,
+        "feb": 60,
+        "mar": 70,
+        "apr": 80,
+        "may": 90,
+        "jun": 80,
+        "jul": 100,
+        "aug": 90,
+        "sep": 80,
+        "oct": 80,
+        "nov": 80,
+        "dec": 80
+      },
+      "daylight_hours_avg": {
+        "jan": 9,
+        "feb": 10,
+        "mar": 12,
+        "apr": 13,
+        "may": 14,
+        "jun": 15,
+        "jul": 14,
+        "aug": 13,
+        "sep": 12,
+        "oct": 11,
+        "nov": 10,
+        "dec": 9
+      },
+      "best_months_to_visit": [
+        "April",
+        "May",
+        "September",
+        "October"
+      ]
+    },
+    "costs_and_budgeting": {
+      "accommodation_eur": {
+        "budget_hostel_range": [
+          25,
+          40
+        ],
+        "mid_range_hotel_range": [
+          90,
+          160
+        ]
+      },
+      "meals_eur": {
+        "cheap_local_meal_range": [
+          10,
+          18
+        ],
+        "mid_range_restaurant_for_two_range": [
+          50,
+          90
+        ]
+      },
+      "public_transport_eur": {
+        "urban_ticket": 2.5,
+        "intercity_ticket_range": [
+          20,
+          80
+        ]
+      },
+      "taxi_uber_15min_range_eur": [
+        15,
+        25
+      ]
+    },
+    "travel_practicalities": {
+      "visa_requirements": "Visa or ESTA required; depends on nationality.",
+      "languages": {
+        "main_language": "English",
+        "english_proficiency_index": 0.9
+      }
+    }
+  },
+  "tier2": {
+    "costs_and_budgeting": {
+      "attractions_museum_entry_avg_eur": 15
+    },
+    "travel_practicalities": {
+      "internet_sim": {
+        "availability": "high",
+        "average_cost_range_eur": [
+          10,
+          20
+        ],
+        "data_allowance_gb": 10
+      },
+      "currency_info": {
+        "currency": "USD",
+        "exchange_rate_to_eur": 0.94,
+        "card_acceptance_score": 9.7
+      }
+    },
+    "infrastructure_and_mobility": {
+      "public_transport_coverage_score": 8.0,
+      "summary": "Varied public transit; major cities well-connected; strong domestic flight network."
+    },
+    "traveler_experience": {
+      "hospitality_score": 8.2,
+      "solo_travel_safety_score": 8.3,
+      "lgbtq_safety_score": 9.0,
+      "key_activity_categories": [
+        "road trips",
+        "city breaks",
+        "nature",
+        "culture",
+        "entertainment",
+        "beaches"
+      ]
+    },
+    "indices_and_benchmarks": {
+      "human_development_index": 0.93,
+      "global_peace_index_rank": 131,
+      "cost_of_living_index": 78.0,
+      "climate_risk_index": 25,
+      "tourism_competitiveness_index_rank": 6
+    }
+  }
+}

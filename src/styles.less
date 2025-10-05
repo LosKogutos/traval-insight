@@ -1,22 +1,108 @@
 @import "leaflet/dist/leaflet.css";
 
-html, body { height:100%; margin:0; }
-:root, app-root { display:block; height:100%; }
-.leaflet-container { height:100vh; width:100%; }
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
 
-    /* Styl tylko dla naszych popupów */
-    .travel-popup .leaflet-popup-content {
-      max-height: 70vh;      /* limit wysokości */
-      overflow: auto;        /* przewijanie gdy treść długa */
-      padding-right: 8px;    /* trochę miejsca na scrollbar */
-    }
+:root,
+app-root {
+  display: block;
+  height: 100%;
+}
 
-    /* (opcjonalnie) troszkę większa „ramka” popupu */
-    .travel-popup .leaflet-popup-content-wrapper {
-      border-radius: 10px;
-    }
+.leaflet-container {
+  height: 100vh;
+  width: 100%;
+}
 
-    /* (opcjonalnie) ciaśniejszy margines wewnętrzny */
-    .travel-popup .leaflet-popup-content p {
-      margin: 0.35rem 0;
-    }
+/* Styl tylko dla naszych popupów */
+.travel-popup .leaflet-popup-content {
+  max-height: 70vh;
+  /* limit wysokości */
+  overflow: auto;
+  /* przewijanie gdy treść długa */
+  padding-right: 8px;
+  /* trochę miejsca na scrollbar */
+}
+
+/* (opcjonalnie) troszkę większa „ramka” popupu */
+.travel-popup .leaflet-popup-content-wrapper {
+  border-radius: 10px;
+}
+
+/* (opcjonalnie) ciaśniejszy margines wewnętrzny */
+.travel-popup .leaflet-popup-content p {
+  margin: 0.35rem 0;
+}
+
+/* przycisk w prawym górnym rogu */
+.leaflet-control.ti-legend-btn {
+  background: white;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+  border: 1px solid #e5e7eb;
+  overflow: hidden;
+}
+
+.ti-legend-btn button {
+  all: unset;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  font-weight: 700;
+  color: #374151;
+}
+
+.ti-legend-btn button:hover {
+  background: #f3f4f6;
+}
+
+/* popup z treścią legendy */
+.leaflet-control.ti-legend-box {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+  max-width: 360px;
+  max-height: 90vh;
+  overflow: auto;
+}
+
+.ti-legend-content {
+  font-family: system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  padding: 12px 14px;
+  line-height: 1.28;
+  font-size: 13px;
+}
+
+.ti-legend-content h4 {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+}
+
+.ti-legend-chip {
+  display: inline-block;
+  min-width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 6px;
+}
+
+.ti-legend-section {
+  margin-bottom: 10px;
+}
+
+.ti-legend-section ul {
+  margin: 6px 0 0 18px;
+  padding: 0;
+}
+
+.ti-legend-note {
+  color: #6b7280;
+  font-size: 12px;
+  margin-top: 8px;
+}

@@ -1,0 +1,216 @@
+{
+  "countries": [
+    {
+      "name": "Australia",
+      "best_months_to_visit": [
+        "March",
+        "April",
+        "May",
+        "September",
+        "October",
+        "November"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "New Zealand",
+      "best_months_to_visit": [
+        "December",
+        "January",
+        "February",
+        "March"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Fiji",
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "July",
+        "August",
+        "September"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Papua New Guinea",
+      "best_months_to_visit": [
+        "June",
+        "July",
+        "August",
+        "September"
+      ],
+      "currently_dont_go": true
+    },
+    {
+      "name": "Solomon Islands",
+      "best_months_to_visit": [
+        "June",
+        "July",
+        "August",
+        "September"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Vanuatu",
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "July",
+        "August",
+        "September"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Federated States of Micronesia",
+      "best_months_to_visit": [
+        "December",
+        "January",
+        "February",
+        "March",
+        "April"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Kiribati",
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "July",
+        "August",
+        "September"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Marshall Islands",
+      "best_months_to_visit": [
+        "December",
+        "January",
+        "February",
+        "March",
+        "April"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Nauru",
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "July",
+        "August",
+        "September"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Palau",
+      "best_months_to_visit": [
+        "February",
+        "March",
+        "April",
+        "November",
+        "December"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Samoa",
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "July",
+        "August",
+        "September"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Tonga",
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "July",
+        "August",
+        "September"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Tuvalu",
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "July",
+        "August",
+        "September"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Cook Islands",
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "July",
+        "August",
+        "September"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Niue",
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "July",
+        "August",
+        "September"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Tonga",
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "July",
+        "August",
+        "September"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Tuvalu",
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "July",
+        "August",
+        "September"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "French Polynesia",
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "July",
+        "August",
+        "September"
+      ],
+      "currently_dont_go": false
+    }
+  ],
+  "definitions": {
+    "best_months_to_visit": "Months with mild, dry, and comfortable weather conditions when attractions and beaches are most accessible.",
+    "currently_dont_go": "True when there are serious safety or stability advisories, such as in parts of Papua New Guinea."
+  },
+  "notes": "Data based on 2025 climate and safety conditions. The South Pacific dry season (May–September) generally offers the best travel experience."
+}

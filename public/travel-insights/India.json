@@ -1,0 +1,152 @@
+{
+  "country": "India",
+  "tier1": {
+    "safety_and_security": {
+      "petty_theft_rate": 3.5,
+      "violent_crime_rate": 0.6,
+      "safety_perception_score": 7.8,
+      "summary": "Caution for scams and petty theft in major cities and tourist hubs; use registered taxis."
+    },
+    "road_safety": {
+      "accidents_per_100k": 11.0,
+      "driving_conditions_score": 6.2,
+      "summary": "Challenging road conditions; variable driving standards; avoid night driving."
+    },
+    "weather_and_climate": {
+      "temperature_celsius_avg": {
+        "jan": 15,
+        "feb": 18,
+        "mar": 23,
+        "apr": 28,
+        "may": 32,
+        "jun": 33,
+        "jul": 32,
+        "aug": 31,
+        "sep": 30,
+        "oct": 27,
+        "nov": 22,
+        "dec": 17
+      },
+      "rainfall_mm_avg": {
+        "jan": 10,
+        "feb": 10,
+        "mar": 10,
+        "apr": 20,
+        "may": 40,
+        "jun": 100,
+        "jul": 250,
+        "aug": 240,
+        "sep": 170,
+        "oct": 70,
+        "nov": 20,
+        "dec": 10
+      },
+      "daylight_hours_avg": {
+        "jan": 11,
+        "feb": 12,
+        "mar": 12.3,
+        "apr": 12.7,
+        "may": 13,
+        "jun": 13.2,
+        "jul": 13.0,
+        "aug": 12.7,
+        "sep": 12.2,
+        "oct": 11.7,
+        "nov": 11.2,
+        "dec": 10.9
+      },
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February",
+        "March"
+      ]
+    },
+    "costs_and_budgeting": {
+      "accommodation_eur": {
+        "budget_hostel_range": [
+          5,
+          10
+        ],
+        "mid_range_hotel_range": [
+          25,
+          60
+        ]
+      },
+      "meals_eur": {
+        "cheap_local_meal_range": [
+          2,
+          4
+        ],
+        "mid_range_restaurant_for_two_range": [
+          12,
+          25
+        ]
+      },
+      "public_transport_eur": {
+        "urban_ticket": 0.4,
+        "intercity_ticket_range": [
+          5,
+          25
+        ]
+      },
+      "taxi_uber_15min_range_eur": [
+        3,
+        6
+      ]
+    },
+    "travel_practicalities": {
+      "visa_requirements": "Most nationalities eligible for eVisa; others require consular visa.",
+      "languages": {
+        "main_language": "Hindi/English (widely used)",
+        "english_proficiency_index": 0.56
+      }
+    }
+  },
+  "tier2": {
+    "costs_and_budgeting": {
+      "attractions_museum_entry_avg_eur": 3
+    },
+    "travel_practicalities": {
+      "internet_sim": {
+        "availability": "high",
+        "average_cost_range_eur": [
+          3,
+          6
+        ],
+        "data_allowance_gb": 15
+      },
+      "currency_info": {
+        "currency": "INR",
+        "exchange_rate_to_eur": 0.011,
+        "card_acceptance_score": 8.7
+      }
+    },
+    "infrastructure_and_mobility": {
+      "public_transport_coverage_score": 7.9,
+      "summary": "Extensive rail network; metros in big cities; domestic flights frequent."
+    },
+    "traveler_experience": {
+      "hospitality_score": 8.7,
+      "solo_travel_safety_score": 7.9,
+      "lgbtq_safety_score": 7.4,
+      "key_activity_categories": [
+        "culture",
+        "heritage",
+        "food",
+        "temples",
+        "mountains",
+        "beaches",
+        "wildlife"
+      ]
+    },
+    "indices_and_benchmarks": {
+      "human_development_index": 0.64,
+      "global_peace_index_rank": 126,
+      "cost_of_living_index": 25.0,
+      "climate_risk_index": 7,
+      "tourism_competitiveness_index_rank": 54
+    }
+  }
+}

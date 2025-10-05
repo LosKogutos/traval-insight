@@ -1,0 +1,150 @@
+{
+  "country": "Canada",
+  "tier1": {
+    "safety_and_security": {
+      "petty_theft_rate": 2.2,
+      "violent_crime_rate": 0.4,
+      "safety_perception_score": 9.0,
+      "summary": "Very safe; petty theft infrequent; nature travel requires wildlife caution."
+    },
+    "road_safety": {
+      "accidents_per_100k": 5.0,
+      "driving_conditions_score": 9.0,
+      "summary": "Excellent highways; winter conditions require care."
+    },
+    "weather_and_climate": {
+      "temperature_celsius_avg": {
+        "jan": -7,
+        "feb": -6,
+        "mar": -1,
+        "apr": 7,
+        "may": 15,
+        "jun": 20,
+        "jul": 23,
+        "aug": 22,
+        "sep": 17,
+        "oct": 10,
+        "nov": 2,
+        "dec": -4
+      },
+      "rainfall_mm_avg": {
+        "jan": 40,
+        "feb": 35,
+        "mar": 45,
+        "apr": 55,
+        "may": 70,
+        "jun": 85,
+        "jul": 90,
+        "aug": 80,
+        "sep": 70,
+        "oct": 60,
+        "nov": 50,
+        "dec": 45
+      },
+      "daylight_hours_avg": {
+        "jan": 8,
+        "feb": 9,
+        "mar": 12,
+        "apr": 14,
+        "may": 16,
+        "jun": 17,
+        "jul": 16,
+        "aug": 15,
+        "sep": 13,
+        "oct": 11,
+        "nov": 9,
+        "dec": 8
+      },
+      "best_months_to_visit": [
+        "June",
+        "July",
+        "August",
+        "September"
+      ]
+    },
+    "costs_and_budgeting": {
+      "accommodation_eur": {
+        "budget_hostel_range": [
+          20,
+          35
+        ],
+        "mid_range_hotel_range": [
+          90,
+          150
+        ]
+      },
+      "meals_eur": {
+        "cheap_local_meal_range": [
+          10,
+          18
+        ],
+        "mid_range_restaurant_for_two_range": [
+          50,
+          90
+        ]
+      },
+      "public_transport_eur": {
+        "urban_ticket": 2.8,
+        "intercity_ticket_range": [
+          25,
+          80
+        ]
+      },
+      "taxi_uber_15min_range_eur": [
+        14,
+        24
+      ]
+    },
+    "travel_practicalities": {
+      "visa_requirements": "ETA or visa required for most; some exempt.",
+      "languages": {
+        "main_language": "English/French",
+        "english_proficiency_index": 0.95
+      }
+    }
+  },
+  "tier2": {
+    "costs_and_budgeting": {
+      "attractions_museum_entry_avg_eur": 12
+    },
+    "travel_practicalities": {
+      "internet_sim": {
+        "availability": "high",
+        "average_cost_range_eur": [
+          10,
+          20
+        ],
+        "data_allowance_gb": 10
+      },
+      "currency_info": {
+        "currency": "CAD",
+        "exchange_rate_to_eur": 0.68,
+        "card_acceptance_score": 9.7
+      }
+    },
+    "infrastructure_and_mobility": {
+      "public_transport_coverage_score": 8.3,
+      "summary": "Strong urban networks; limited intercity rail; reliable domestic flights."
+    },
+    "traveler_experience": {
+      "hospitality_score": 8.9,
+      "solo_travel_safety_score": 9.2,
+      "lgbtq_safety_score": 9.4,
+      "key_activity_categories": [
+        "nature",
+        "national parks",
+        "road trips",
+        "cities",
+        "skiing",
+        "culture"
+      ]
+    },
+    "indices_and_benchmarks": {
+      "human_development_index": 0.94,
+      "global_peace_index_rank": 11,
+      "cost_of_living_index": 73.0,
+      "climate_risk_index": 26,
+      "tourism_competitiveness_index_rank": 9
+    }
+  }
+}

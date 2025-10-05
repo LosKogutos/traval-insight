@@ -1,0 +1,148 @@
+{
+  "countries": [
+    {
+      "name": "Argentina",
+      "best_months_to_visit": [
+        "March",
+        "April",
+        "October",
+        "November"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Bolivia",
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "July",
+        "August"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Brazil",
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "July",
+        "August",
+        "September"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Chile",
+      "best_months_to_visit": [
+        "October",
+        "November",
+        "March",
+        "April"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Colombia",
+      "best_months_to_visit": [
+        "December",
+        "January",
+        "February",
+        "July",
+        "August"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Ecuador",
+      "best_months_to_visit": [
+        "June",
+        "July",
+        "August"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Guyana",
+      "best_months_to_visit": [
+        "February",
+        "March",
+        "September",
+        "October"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Paraguay",
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "July",
+        "August"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Peru",
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "July",
+        "August",
+        "September"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Suriname",
+      "best_months_to_visit": [
+        "February",
+        "March",
+        "September",
+        "October"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Uruguay",
+      "best_months_to_visit": [
+        "March",
+        "April",
+        "October",
+        "November"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Venezuela",
+      "best_months_to_visit": [
+        "January",
+        "February",
+        "March"
+      ],
+      "currently_dont_go": true
+    },
+    {
+      "name": "French Guiana",
+      "best_months_to_visit": [
+        "August",
+        "September",
+        "October"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Falkland Islands",
+      "best_months_to_visit": [
+        "December",
+        "January",
+        "February"
+      ],
+      "currently_dont_go": false
+    }
+  ],
+  "definitions": {
+    "best_months_to_visit": "Months when climate is most pleasant and attractions are accessible for comfortable travel.",
+    "currently_dont_go": "True when there are active severe safety or travel advisories (conflict, unrest, or major instability)."
+  },
+  "notes": "Data based on 2025 travel advisories and seasonal patterns. 'Currently_dont_go' applies to Venezuela due to ongoing instability."
+}

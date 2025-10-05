@@ -1,0 +1,531 @@
+{
+  "countries": [
+    {
+      "name": "China",
+      "best_months_to_visit": [
+        "April",
+        "May",
+        "September",
+        "October"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Japan",
+      "best_months_to_visit": [
+        "March",
+        "April",
+        "May",
+        "October",
+        "November"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "South Korea",
+      "best_months_to_visit": [
+        "April",
+        "May",
+        "September",
+        "October"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "North Korea",
+      "best_months_to_visit": [
+        "May",
+        "September"
+      ],
+      "currently_dont_go": true
+    },
+    {
+      "name": "Mongolia",
+      "best_months_to_visit": [
+        "June",
+        "July",
+        "August"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Taiwan",
+      "best_months_to_visit": [
+        "October",
+        "November",
+        "March",
+        "April"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Hong Kong",
+      "best_months_to_visit": [
+        "October",
+        "November",
+        "March",
+        "April"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Macau",
+      "best_months_to_visit": [
+        "October",
+        "November",
+        "March",
+        "April"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Brunei",
+      "best_months_to_visit": [
+        "February",
+        "March",
+        "April"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Cambodia",
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Indonesia",
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "July",
+        "August",
+        "September"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Laos",
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Malaysia",
+      "best_months_to_visit": [
+        "February",
+        "March",
+        "July",
+        "August"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Myanmar",
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February"
+      ],
+      "currently_dont_go": true
+    },
+    {
+      "name": "Philippines",
+      "best_months_to_visit": [
+        "December",
+        "January",
+        "February",
+        "March"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Singapore",
+      "best_months_to_visit": [
+        "February",
+        "March",
+        "April",
+        "July",
+        "August"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Thailand",
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Timor-Leste",
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "July",
+        "August",
+        "September"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Vietnam",
+      "best_months_to_visit": [
+        "February",
+        "March",
+        "April",
+        "October",
+        "November"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Afghanistan",
+      "best_months_to_visit": [
+        "April",
+        "May",
+        "September",
+        "October"
+      ],
+      "currently_dont_go": true
+    },
+    {
+      "name": "Bangladesh",
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Bhutan",
+      "best_months_to_visit": [
+        "March",
+        "April",
+        "May",
+        "October",
+        "November"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "India",
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February",
+        "March"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Maldives",
+      "best_months_to_visit": [
+        "December",
+        "January",
+        "February",
+        "March",
+        "April"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Nepal",
+      "best_months_to_visit": [
+        "March",
+        "April",
+        "October",
+        "November"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Pakistan",
+      "best_months_to_visit": [
+        "March",
+        "April",
+        "October",
+        "November"
+      ],
+      "currently_dont_go": true
+    },
+    {
+      "name": "Sri Lanka",
+      "best_months_to_visit": [
+        "January",
+        "February",
+        "March",
+        "December"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Kazakhstan",
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "September"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Kyrgyzstan",
+      "best_months_to_visit": [
+        "June",
+        "July",
+        "August"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Tajikistan",
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "September"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Turkmenistan",
+      "best_months_to_visit": [
+        "April",
+        "May",
+        "September",
+        "October"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Uzbekistan",
+      "best_months_to_visit": [
+        "April",
+        "May",
+        "September",
+        "October"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Armenia",
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "September",
+        "October"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Azerbaijan",
+      "best_months_to_visit": [
+        "April",
+        "May",
+        "June",
+        "September",
+        "October"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Bahrain",
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February",
+        "March"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Cyprus",
+      "best_months_to_visit": [
+        "April",
+        "May",
+        "June",
+        "September",
+        "October"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Georgia",
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "September",
+        "October"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Iran",
+      "best_months_to_visit": [
+        "April",
+        "May",
+        "September",
+        "October"
+      ],
+      "currently_dont_go": true
+    },
+    {
+      "name": "Iraq",
+      "best_months_to_visit": [
+        "March",
+        "April",
+        "October",
+        "November"
+      ],
+      "currently_dont_go": true
+    },
+    {
+      "name": "Israel",
+      "best_months_to_visit": [
+        "March",
+        "April",
+        "May",
+        "October",
+        "November"
+      ],
+      "currently_dont_go": true
+    },
+    {
+      "name": "Jordan",
+      "best_months_to_visit": [
+        "March",
+        "April",
+        "May",
+        "October",
+        "November"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Kuwait",
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February",
+        "March"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Lebanon",
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "September",
+        "October"
+      ],
+      "currently_dont_go": true
+    },
+    {
+      "name": "Oman",
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February",
+        "March"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Palestine",
+      "best_months_to_visit": [
+        "March",
+        "April",
+        "May",
+        "October",
+        "November"
+      ],
+      "currently_dont_go": true
+    },
+    {
+      "name": "Qatar",
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February",
+        "March"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Saudi Arabia",
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February",
+        "March"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Syria",
+      "best_months_to_visit": [
+        "April",
+        "May",
+        "September",
+        "October"
+      ],
+      "currently_dont_go": true
+    },
+    {
+      "name": "Turkey",
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "September",
+        "October"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "United Arab Emirates",
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February",
+        "March"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Yemen",
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February"
+      ],
+      "currently_dont_go": true
+    }
+  ],
+  "definitions": {
+    "best_months_to_visit": "Months offering the most favorable weather and full accessibility to attractions and infrastructure for safe and enjoyable travel.",
+    "currently_dont_go": "True when official travel advisories or ongoing conflicts make travel unsafe."
+  },
+  "notes": "Based on 2025 travel advisories and regional climate patterns. Level-4 'Do Not Travel' advisories apply to Afghanistan, Iraq, Syria, Yemen, North Korea, etc."
+}

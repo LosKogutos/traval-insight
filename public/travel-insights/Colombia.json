@@ -1,0 +1,150 @@
+{
+  "country": "Colombia",
+  "tier1": {
+    "safety_and_security": {
+      "petty_theft_rate": 4.0,
+      "violent_crime_rate": 1.0,
+      "safety_perception_score": 7.0,
+      "summary": "Safer than in past; petty theft and scams possible in cities."
+    },
+    "road_safety": {
+      "accidents_per_100k": 10.0,
+      "driving_conditions_score": 7.5,
+      "summary": "Roads vary by region; mountain routes require caution."
+    },
+    "weather_and_climate": {
+      "temperature_celsius_avg": {
+        "jan": 25,
+        "feb": 25,
+        "mar": 25,
+        "apr": 24,
+        "may": 24,
+        "jun": 23,
+        "jul": 23,
+        "aug": 24,
+        "sep": 24,
+        "oct": 24,
+        "nov": 24,
+        "dec": 25
+      },
+      "rainfall_mm_avg": {
+        "jan": 120,
+        "feb": 120,
+        "mar": 120,
+        "apr": 120,
+        "may": 120,
+        "jun": 120,
+        "jul": 120,
+        "aug": 120,
+        "sep": 120,
+        "oct": 120,
+        "nov": 120,
+        "dec": 120
+      },
+      "daylight_hours_avg": {
+        "jan": 12,
+        "feb": 12,
+        "mar": 12,
+        "apr": 12,
+        "may": 12,
+        "jun": 12,
+        "jul": 12,
+        "aug": 12,
+        "sep": 12,
+        "oct": 12,
+        "nov": 12,
+        "dec": 12
+      },
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "July",
+        "August",
+        "September"
+      ]
+    },
+    "costs_and_budgeting": {
+      "accommodation_eur": {
+        "budget_hostel_range": [
+          8,
+          15
+        ],
+        "mid_range_hotel_range": [
+          35,
+          70
+        ]
+      },
+      "meals_eur": {
+        "cheap_local_meal_range": [
+          4,
+          8
+        ],
+        "mid_range_restaurant_for_two_range": [
+          20,
+          40
+        ]
+      },
+      "public_transport_eur": {
+        "urban_ticket": 0.5,
+        "intercity_ticket_range": [
+          8,
+          25
+        ]
+      },
+      "taxi_uber_15min_range_eur": [
+        4,
+        8
+      ]
+    },
+    "travel_practicalities": {
+      "visa_requirements": "Visa-free for many countries.",
+      "languages": {
+        "main_language": "Spanish",
+        "english_proficiency_index": 0.46
+      }
+    }
+  },
+  "tier2": {
+    "costs_and_budgeting": {
+      "attractions_museum_entry_avg_eur": 4
+    },
+    "travel_practicalities": {
+      "internet_sim": {
+        "availability": "high",
+        "average_cost_range_eur": [
+          4,
+          8
+        ],
+        "data_allowance_gb": 10
+      },
+      "currency_info": {
+        "currency": "COP",
+        "exchange_rate_to_eur": 0.00023,
+        "card_acceptance_score": 8.5
+      }
+    },
+    "infrastructure_and_mobility": {
+      "public_transport_coverage_score": 7.5,
+      "summary": "City buses common; domestic flights frequent between major areas."
+    },
+    "traveler_experience": {
+      "hospitality_score": 8.6,
+      "solo_travel_safety_score": 7.0,
+      "lgbtq_safety_score": 7.5,
+      "key_activity_categories": [
+        "beaches",
+        "coffee",
+        "culture",
+        "mountains",
+        "nightlife"
+      ]
+    },
+    "indices_and_benchmarks": {
+      "human_development_index": 0.77,
+      "global_peace_index_rank": 75,
+      "cost_of_living_index": 40.0,
+      "climate_risk_index": 55,
+      "tourism_competitiveness_index_rank": 51
+    }
+  }
+}

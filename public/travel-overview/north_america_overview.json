@@ -1,0 +1,259 @@
+{
+  "countries": [
+    {
+      "name": "Canada",
+      "best_months_to_visit": [
+        "June",
+        "July",
+        "August",
+        "September"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "United States",
+      "best_months_to_visit": [
+        "May",
+        "June",
+        "September",
+        "October"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Mexico",
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February",
+        "March",
+        "April"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Belize",
+      "best_months_to_visit": [
+        "December",
+        "January",
+        "February",
+        "March",
+        "April"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Costa Rica",
+      "best_months_to_visit": [
+        "December",
+        "January",
+        "February",
+        "March",
+        "April"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "El Salvador",
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February",
+        "March"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Guatemala",
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February",
+        "March",
+        "April"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Honduras",
+      "best_months_to_visit": [
+        "November",
+        "December",
+        "January",
+        "February",
+        "March"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Nicaragua",
+      "best_months_to_visit": [
+        "December",
+        "January",
+        "February",
+        "March",
+        "April"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Panama",
+      "best_months_to_visit": [
+        "January",
+        "February",
+        "March",
+        "December"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Antigua and Barbuda",
+      "best_months_to_visit": [
+        "December",
+        "January",
+        "February",
+        "March",
+        "April"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Bahamas",
+      "best_months_to_visit": [
+        "December",
+        "January",
+        "February",
+        "March",
+        "April"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Barbados",
+      "best_months_to_visit": [
+        "December",
+        "January",
+        "February",
+        "March",
+        "April"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Cuba",
+      "best_months_to_visit": [
+        "December",
+        "January",
+        "February",
+        "March",
+        "April"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Dominica",
+      "best_months_to_visit": [
+        "December",
+        "January",
+        "February",
+        "March",
+        "April"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Dominican Republic",
+      "best_months_to_visit": [
+        "December",
+        "January",
+        "February",
+        "March",
+        "April"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Grenada",
+      "best_months_to_visit": [
+        "December",
+        "January",
+        "February",
+        "March",
+        "April"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Haiti",
+      "best_months_to_visit": [
+        "December",
+        "January",
+        "February",
+        "March"
+      ],
+      "currently_dont_go": true
+    },
+    {
+      "name": "Jamaica",
+      "best_months_to_visit": [
+        "December",
+        "January",
+        "February",
+        "March",
+        "April"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Saint Kitts and Nevis",
+      "best_months_to_visit": [
+        "December",
+        "January",
+        "February",
+        "March",
+        "April"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Saint Lucia",
+      "best_months_to_visit": [
+        "December",
+        "January",
+        "February",
+        "March",
+        "April"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Saint Vincent and the Grenadines",
+      "best_months_to_visit": [
+        "December",
+        "January",
+        "February",
+        "March",
+        "April"
+      ],
+      "currently_dont_go": false
+    },
+    {
+      "name": "Trinidad and Tobago",
+      "best_months_to_visit": [
+        "January",
+        "February",
+        "March",
+        "April"
+      ],
+      "currently_dont_go": false
+    }
+  ],
+  "definitions": {
+    "best_months_to_visit": "Months when weather is most favorable and attractions are accessible for safe, comfortable, and enjoyable travel.",
+    "currently_dont_go": "True when travel advisories or active instability make travel unsafe (e.g., Haiti)."
+  },
+  "notes": "Based on 2025 travel advisories and regional climate trends. 'Currently_dont_go' set to true for Haiti due to ongoing civil unrest."
+}

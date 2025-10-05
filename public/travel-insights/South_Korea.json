@@ -1,0 +1,150 @@
+{
+  "country": "South Korea",
+  "tier1": {
+    "safety_and_security": {
+      "petty_theft_rate": 2.6,
+      "violent_crime_rate": 0.3,
+      "safety_perception_score": 9.1,
+      "summary": "Very safe; petty theft uncommon; nightlife areas require usual awareness."
+    },
+    "road_safety": {
+      "accidents_per_100k": 4.0,
+      "driving_conditions_score": 8.6,
+      "summary": "Excellent highways and signage; urban congestion possible."
+    },
+    "weather_and_climate": {
+      "temperature_celsius_avg": {
+        "jan": 0,
+        "feb": 2,
+        "mar": 7,
+        "apr": 13,
+        "may": 18,
+        "jun": 22,
+        "jul": 25,
+        "aug": 26,
+        "sep": 21,
+        "oct": 15,
+        "nov": 8,
+        "dec": 2
+      },
+      "rainfall_mm_avg": {
+        "jan": 20,
+        "feb": 25,
+        "mar": 45,
+        "apr": 70,
+        "may": 95,
+        "jun": 130,
+        "jul": 300,
+        "aug": 230,
+        "sep": 140,
+        "oct": 60,
+        "nov": 45,
+        "dec": 25
+      },
+      "daylight_hours_avg": {
+        "jan": 10,
+        "feb": 11,
+        "mar": 12,
+        "apr": 13,
+        "may": 14,
+        "jun": 15,
+        "jul": 14,
+        "aug": 13,
+        "sep": 12,
+        "oct": 11,
+        "nov": 10,
+        "dec": 9
+      },
+      "best_months_to_visit": [
+        "April",
+        "May",
+        "September",
+        "October"
+      ]
+    },
+    "costs_and_budgeting": {
+      "accommodation_eur": {
+        "budget_hostel_range": [
+          12,
+          22
+        ],
+        "mid_range_hotel_range": [
+          70,
+          120
+        ]
+      },
+      "meals_eur": {
+        "cheap_local_meal_range": [
+          5,
+          8
+        ],
+        "mid_range_restaurant_for_two_range": [
+          28,
+          50
+        ]
+      },
+      "public_transport_eur": {
+        "urban_ticket": 0.9,
+        "intercity_ticket_range": [
+          10,
+          40
+        ]
+      },
+      "taxi_uber_15min_range_eur": [
+        8,
+        14
+      ]
+    },
+    "travel_practicalities": {
+      "visa_requirements": "K-ETA or visa-free for many; others require visa.",
+      "languages": {
+        "main_language": "Korean",
+        "english_proficiency_index": 0.65
+      }
+    }
+  },
+  "tier2": {
+    "costs_and_budgeting": {
+      "attractions_museum_entry_avg_eur": 6
+    },
+    "travel_practicalities": {
+      "internet_sim": {
+        "availability": "high",
+        "average_cost_range_eur": [
+          6,
+          12
+        ],
+        "data_allowance_gb": 10
+      },
+      "currency_info": {
+        "currency": "KRW",
+        "exchange_rate_to_eur": 0.00068,
+        "card_acceptance_score": 9.7
+      }
+    },
+    "infrastructure_and_mobility": {
+      "public_transport_coverage_score": 9.3,
+      "summary": "Extensive KTX high-speed rail and top-tier metro systems."
+    },
+    "traveler_experience": {
+      "hospitality_score": 8.4,
+      "solo_travel_safety_score": 9.2,
+      "lgbtq_safety_score": 7.8,
+      "key_activity_categories": [
+        "city breaks",
+        "food",
+        "pop culture",
+        "temples",
+        "mountains",
+        "coast"
+      ]
+    },
+    "indices_and_benchmarks": {
+      "human_development_index": 0.93,
+      "global_peace_index_rank": 43,
+      "cost_of_living_index": 73.0,
+      "climate_risk_index": 27,
+      "tourism_competitiveness_index_rank": 16
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "country": "Singapore",
+  "tier1": {
+    "safety_and_security": {
+      "petty_theft_rate": 2.5,
+      "violent_crime_rate": 0.2,
+      "safety_perception_score": 9.5,
+      "summary": "One of the safest cities; very low crime; strict laws."
+    },
+    "road_safety": {
+      "accidents_per_100k": 2.8,
+      "driving_conditions_score": 9.1,
+      "summary": "Excellent roads; world-class signage; heavy enforcement."
+    },
+    "weather_and_climate": {
+      "temperature_celsius_avg": {
+        "jan": 27,
+        "feb": 27,
+        "mar": 28,
+        "apr": 28,
+        "may": 29,
+        "jun": 29,
+        "jul": 29,
+        "aug": 29,
+        "sep": 29,
+        "oct": 28,
+        "nov": 28,
+        "dec": 27
+      },
+      "rainfall_mm_avg": {
+        "jan": 240,
+        "feb": 160,
+        "mar": 170,
+        "apr": 180,
+        "may": 160,
+        "jun": 130,
+        "jul": 150,
+        "aug": 170,
+        "sep": 180,
+        "oct": 200,
+        "nov": 250,
+        "dec": 280
+      },
+      "daylight_hours_avg": {
+        "jan": 11.9,
+        "feb": 12.1,
+        "mar": 12.1,
+        "apr": 12.2,
+        "may": 12.3,
+        "jun": 12.4,
+        "jul": 12.4,
+        "aug": 12.3,
+        "sep": 12.2,
+        "oct": 12.1,
+        "nov": 11.9,
+        "dec": 11.9
+      },
+      "best_months_to_visit": [
+        "February",
+        "March",
+        "July",
+        "August"
+      ]
+    },
+    "costs_and_budgeting": {
+      "accommodation_eur": {
+        "budget_hostel_range": [
+          18,
+          30
+        ],
+        "mid_range_hotel_range": [
+          110,
+          180
+        ]
+      },
+      "meals_eur": {
+        "cheap_local_meal_range": [
+          4,
+          8
+        ],
+        "mid_range_restaurant_for_two_range": [
+          35,
+          60
+        ]
+      },
+      "public_transport_eur": {
+        "urban_ticket": 1.2,
+        "intercity_ticket_range": [
+          0,
+          0
+        ]
+      },
+      "taxi_uber_15min_range_eur": [
+        10,
+        16
+      ]
+    },
+    "travel_practicalities": {
+      "visa_requirements": "Visa-free for many; otherwise eVisa or pre-arrival authorization.",
+      "languages": {
+        "main_language": "English/Malay/Mandarin/Tamil",
+        "english_proficiency_index": 0.85
+      }
+    }
+  },
+  "tier2": {
+    "costs_and_budgeting": {
+      "attractions_museum_entry_avg_eur": 12
+    },
+    "travel_practicalities": {
+      "internet_sim": {
+        "availability": "high",
+        "average_cost_range_eur": [
+          8,
+          15
+        ],
+        "data_allowance_gb": 10
+      },
+      "currency_info": {
+        "currency": "SGD",
+        "exchange_rate_to_eur": 0.68,
+        "card_acceptance_score": 9.8
+      }
+    },
+    "infrastructure_and_mobility": {
+      "public_transport_coverage_score": 9.6,
+      "summary": "Dense MRT/bus network; superb connectivity."
+    },
+    "traveler_experience": {
+      "hospitality_score": 8.8,
+      "solo_travel_safety_score": 9.6,
+      "lgbtq_safety_score": 8.5,
+      "key_activity_categories": [
+        "city breaks",
+        "food",
+        "shopping",
+        "attractions",
+        "gardens"
+      ]
+    },
+    "indices_and_benchmarks": {
+      "human_development_index": 0.94,
+      "global_peace_index_rank": 43,
+      "cost_of_living_index": 85.0,
+      "climate_risk_index": 30,
+      "tourism_competitiveness_index_rank": 17
+    }
+  }
+}

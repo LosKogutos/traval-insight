@@ -1,0 +1,150 @@
+{
+  "country": "China",
+  "tier1": {
+    "safety_and_security": {
+      "petty_theft_rate": 3.0,
+      "violent_crime_rate": 0.5,
+      "safety_perception_score": 8.3,
+      "summary": "Low violent crime; petty theft in crowded tourist sites and transit hubs."
+    },
+    "road_safety": {
+      "accidents_per_100k": 6.0,
+      "driving_conditions_score": 7.8,
+      "summary": "Extensive expressways; urban congestion; long distances between sights."
+    },
+    "weather_and_climate": {
+      "temperature_celsius_avg": {
+        "jan": 0,
+        "feb": 2,
+        "mar": 7,
+        "apr": 14,
+        "may": 19,
+        "jun": 24,
+        "jul": 26,
+        "aug": 26,
+        "sep": 21,
+        "oct": 15,
+        "nov": 8,
+        "dec": 2
+      },
+      "rainfall_mm_avg": {
+        "jan": 5,
+        "feb": 10,
+        "mar": 25,
+        "apr": 45,
+        "may": 70,
+        "jun": 90,
+        "jul": 140,
+        "aug": 120,
+        "sep": 60,
+        "oct": 25,
+        "nov": 10,
+        "dec": 5
+      },
+      "daylight_hours_avg": {
+        "jan": 10,
+        "feb": 11,
+        "mar": 12,
+        "apr": 13,
+        "may": 14,
+        "jun": 15,
+        "jul": 14,
+        "aug": 13,
+        "sep": 12,
+        "oct": 11,
+        "nov": 10,
+        "dec": 9
+      },
+      "best_months_to_visit": [
+        "April",
+        "May",
+        "September",
+        "October"
+      ]
+    },
+    "costs_and_budgeting": {
+      "accommodation_eur": {
+        "budget_hostel_range": [
+          10,
+          20
+        ],
+        "mid_range_hotel_range": [
+          45,
+          90
+        ]
+      },
+      "meals_eur": {
+        "cheap_local_meal_range": [
+          3,
+          6
+        ],
+        "mid_range_restaurant_for_two_range": [
+          20,
+          40
+        ]
+      },
+      "public_transport_eur": {
+        "urban_ticket": 0.6,
+        "intercity_ticket_range": [
+          10,
+          50
+        ]
+      },
+      "taxi_uber_15min_range_eur": [
+        6,
+        12
+      ]
+    },
+    "travel_practicalities": {
+      "visa_requirements": "Visa required for most; select nationalities eligible for transit visa exemptions or visa-free city entries.",
+      "languages": {
+        "main_language": "Mandarin Chinese",
+        "english_proficiency_index": 0.54
+      }
+    }
+  },
+  "tier2": {
+    "costs_and_budgeting": {
+      "attractions_museum_entry_avg_eur": 6
+    },
+    "travel_practicalities": {
+      "internet_sim": {
+        "availability": "high",
+        "average_cost_range_eur": [
+          6,
+          12
+        ],
+        "data_allowance_gb": 10
+      },
+      "currency_info": {
+        "currency": "CNY",
+        "exchange_rate_to_eur": 0.13,
+        "card_acceptance_score": 8.5
+      }
+    },
+    "infrastructure_and_mobility": {
+      "public_transport_coverage_score": 9.2,
+      "summary": "High-speed rail backbone; strong metro systems in major cities."
+    },
+    "traveler_experience": {
+      "hospitality_score": 8.1,
+      "solo_travel_safety_score": 8.3,
+      "lgbtq_safety_score": 6.8,
+      "key_activity_categories": [
+        "history",
+        "city breaks",
+        "nature",
+        "food",
+        "landmarks",
+        "rail journeys"
+      ]
+    },
+    "indices_and_benchmarks": {
+      "human_development_index": 0.78,
+      "global_peace_index_rank": 88,
+      "cost_of_living_index": 45.0,
+      "climate_risk_index": 28,
+      "tourism_competitiveness_index_rank": 13
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "country": "Vietnam",
+  "tier1": {
+    "safety_and_security": {
+      "petty_theft_rate": 3.2,
+      "violent_crime_rate": 0.5,
+      "safety_perception_score": 8.2,
+      "summary": "Generally safe; pickpocketing and tour scams in hotspots; road crossings require care."
+    },
+    "road_safety": {
+      "accidents_per_100k": 7.5,
+      "driving_conditions_score": 7.0,
+      "summary": "Scooter-dense traffic; variable road rules; night buses common."
+    },
+    "weather_and_climate": {
+      "temperature_celsius_avg": {
+        "jan": 20,
+        "feb": 21,
+        "mar": 23,
+        "apr": 26,
+        "may": 29,
+        "jun": 30,
+        "jul": 30,
+        "aug": 30,
+        "sep": 29,
+        "oct": 27,
+        "nov": 24,
+        "dec": 21
+      },
+      "rainfall_mm_avg": {
+        "jan": 25,
+        "feb": 25,
+        "mar": 35,
+        "apr": 60,
+        "may": 180,
+        "jun": 240,
+        "jul": 260,
+        "aug": 280,
+        "sep": 320,
+        "oct": 250,
+        "nov": 80,
+        "dec": 30
+      },
+      "daylight_hours_avg": {
+        "jan": 11.5,
+        "feb": 11.8,
+        "mar": 12.1,
+        "apr": 12.4,
+        "may": 12.7,
+        "jun": 12.9,
+        "jul": 12.8,
+        "aug": 12.6,
+        "sep": 12.2,
+        "oct": 11.9,
+        "nov": 11.6,
+        "dec": 11.4
+      },
+      "best_months_to_visit": [
+        "December",
+        "January",
+        "February",
+        "March",
+        "April"
+      ]
+    },
+    "costs_and_budgeting": {
+      "accommodation_eur": {
+        "budget_hostel_range": [
+          5,
+          10
+        ],
+        "mid_range_hotel_range": [
+          25,
+          60
+        ]
+      },
+      "meals_eur": {
+        "cheap_local_meal_range": [
+          2,
+          4
+        ],
+        "mid_range_restaurant_for_two_range": [
+          12,
+          24
+        ]
+      },
+      "public_transport_eur": {
+        "urban_ticket": 0.3,
+        "intercity_ticket_range": [
+          5,
+          20
+        ]
+      },
+      "taxi_uber_15min_range_eur": [
+        3,
+        6
+      ]
+    },
+    "travel_practicalities": {
+      "visa_requirements": "eVisa available for many nationalities; others require embassy visa.",
+      "languages": {
+        "main_language": "Vietnamese",
+        "english_proficiency_index": 0.54
+      }
+    }
+  },
+  "tier2": {
+    "costs_and_budgeting": {
+      "attractions_museum_entry_avg_eur": 4
+    },
+    "travel_practicalities": {
+      "internet_sim": {
+        "availability": "high",
+        "average_cost_range_eur": [
+          3,
+          6
+        ],
+        "data_allowance_gb": 12
+      },
+      "currency_info": {
+        "currency": "VND",
+        "exchange_rate_to_eur": 3.7e-05,
+        "card_acceptance_score": 8.6
+      }
+    },
+    "infrastructure_and_mobility": {
+      "public_transport_coverage_score": 7.8,
+      "summary": "Reunification rail spine; buses ubiquitous; domestic flights frequent."
+    },
+    "traveler_experience": {
+      "hospitality_score": 8.8,
+      "solo_travel_safety_score": 8.5,
+      "lgbtq_safety_score": 7.3,
+      "key_activity_categories": [
+        "food",
+        "cities",
+        "karst landscapes",
+        "beaches",
+        "caves",
+        "history"
+      ]
+    },
+    "indices_and_benchmarks": {
+      "human_development_index": 0.74,
+      "global_peace_index_rank": 41,
+      "cost_of_living_index": 32.0,
+      "climate_risk_index": 6,
+      "tourism_competitiveness_index_rank": 52
+    }
+  }
+}

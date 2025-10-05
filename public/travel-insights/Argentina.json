@@ -1,0 +1,149 @@
+{
+  "country": "Argentina",
+  "tier1": {
+    "safety_and_security": {
+      "petty_theft_rate": 4.0,
+      "violent_crime_rate": 0.8,
+      "safety_perception_score": 7.2,
+      "summary": "Petty theft in Buenos Aires and major tourist areas; overall moderate safety."
+    },
+    "road_safety": {
+      "accidents_per_100k": 12.0,
+      "driving_conditions_score": 7.5,
+      "summary": "Long distances; varying road conditions; mountain roads require caution."
+    },
+    "weather_and_climate": {
+      "temperature_celsius_avg": {
+        "jan": 25,
+        "feb": 24,
+        "mar": 22,
+        "apr": 18,
+        "may": 14,
+        "jun": 10,
+        "jul": 9,
+        "aug": 11,
+        "sep": 13,
+        "oct": 17,
+        "nov": 20,
+        "dec": 23
+      },
+      "rainfall_mm_avg": {
+        "jan": 110,
+        "feb": 100,
+        "mar": 90,
+        "apr": 70,
+        "may": 60,
+        "jun": 50,
+        "jul": 40,
+        "aug": 40,
+        "sep": 60,
+        "oct": 90,
+        "nov": 100,
+        "dec": 110
+      },
+      "daylight_hours_avg": {
+        "jan": 14,
+        "feb": 13,
+        "mar": 12,
+        "apr": 11,
+        "may": 10,
+        "jun": 10,
+        "jul": 10,
+        "aug": 11,
+        "sep": 12,
+        "oct": 13,
+        "nov": 14,
+        "dec": 14
+      },
+      "best_months_to_visit": [
+        "October",
+        "November",
+        "March",
+        "April"
+      ]
+    },
+    "costs_and_budgeting": {
+      "accommodation_eur": {
+        "budget_hostel_range": [
+          10,
+          20
+        ],
+        "mid_range_hotel_range": [
+          40,
+          80
+        ]
+      },
+      "meals_eur": {
+        "cheap_local_meal_range": [
+          5,
+          10
+        ],
+        "mid_range_restaurant_for_two_range": [
+          25,
+          45
+        ]
+      },
+      "public_transport_eur": {
+        "urban_ticket": 0.4,
+        "intercity_ticket_range": [
+          8,
+          30
+        ]
+      },
+      "taxi_uber_15min_range_eur": [
+        5,
+        10
+      ]
+    },
+    "travel_practicalities": {
+      "visa_requirements": "Visa-free for many countries; check reciprocity agreements.",
+      "languages": {
+        "main_language": "Spanish",
+        "english_proficiency_index": 0.52
+      }
+    }
+  },
+  "tier2": {
+    "costs_and_budgeting": {
+      "attractions_museum_entry_avg_eur": 4
+    },
+    "travel_practicalities": {
+      "internet_sim": {
+        "availability": "high",
+        "average_cost_range_eur": [
+          4,
+          8
+        ],
+        "data_allowance_gb": 10
+      },
+      "currency_info": {
+        "currency": "ARS",
+        "exchange_rate_to_eur": 0.001,
+        "card_acceptance_score": 8.0
+      }
+    },
+    "infrastructure_and_mobility": {
+      "public_transport_coverage_score": 7.0,
+      "summary": "Good intercity buses; metro only in Buenos Aires; air travel common for long distances."
+    },
+    "traveler_experience": {
+      "hospitality_score": 8.8,
+      "solo_travel_safety_score": 7.5,
+      "lgbtq_safety_score": 8.5,
+      "key_activity_categories": [
+        "nature",
+        "wine",
+        "culture",
+        "mountains",
+        "tango"
+      ]
+    },
+    "indices_and_benchmarks": {
+      "human_development_index": 0.85,
+      "global_peace_index_rank": 54,
+      "cost_of_living_index": 35.0,
+      "climate_risk_index": 50,
+      "tourism_competitiveness_index_rank": 50
+    }
+  }
+}
