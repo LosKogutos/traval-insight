@@ -35,11 +35,23 @@ export class TravelMapComponent implements AfterViewInit, OnDestroy {
   private legendOpen = false;
 
   ngAfterViewInit(): void {
-    this.map = L.map(this.mapEl.nativeElement, { worldCopyJump: true })
-      .setView([20, 0], 2);
+    const WORLD_BOUNDS = L.latLngBounds(
+      L.latLng(-85, -180),
+      L.latLng(85, 180)
+    );
+
+    this.map = L.map(this.mapEl.nativeElement, {
+      maxBounds: WORLD_BOUNDS,
+      maxBoundsViscosity: 1.0,
+      minZoom: 2, 
+      zoomSnap: 0.5,  
+      worldCopyJump: false 
+    }).setView([52.1, 19.4], 2.8);
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap contributors'
+      attribution: '&copy; OpenStreetMap contributors',
+      noWrap: true,
+      bounds: WORLD_BOUNDS
     }).addTo(this.map);
 
     this.addLegendControls();
@@ -85,10 +97,17 @@ export class TravelMapComponent implements AfterViewInit, OnDestroy {
 
               // 1) Otwórz popup od razu z dwoma kolumnami w trybie "Loading…"
               const initialHtml = this.buildCompareHtml(headerLeft, undefined, headerRight, undefined);
-              const popup = L.popup({ maxWidth: 980, closeButton: true, className: 'travel-popup' })
-                .setLatLng(e.latlng)
-                .setContent(initialHtml)
+              const popup = L.popup({
+                maxWidth: 980,
+                closeButton: true,
+                autoPan: false,
+                className: 'travel-popup center-popup'
+              })
+                .setLatLng(this.map.getCenter())  // <— klucz: środek ekranu
+                .setContent(this.buildCompareHtml(headerLeft, undefined, headerRight, undefined))
                 .openOn(this.map);
+
+              setTimeout(() => this.recenterPopupVertically(popup), 0);
 
               // 2) Równolegle dociągnij dane klikniętego kraju + Polski (POL.json)
               const left$ = this.fetchCountryDetailsByIso3(iso3);
@@ -100,6 +119,9 @@ export class TravelMapComponent implements AfterViewInit, OnDestroy {
                   popup.setContent(
                     this.buildCompareHtml(headerLeft, compared.leftHtml, headerRight, compared.rightHtml)
                   );
+
+                  setTimeout(() => this.recenterPopupVertically(popup), 0);
+
                 },
                 error: () => {
                   forkJoin({
@@ -126,6 +148,22 @@ export class TravelMapComponent implements AfterViewInit, OnDestroy {
         }).addTo(this.map);
       });
   }
+
+  private recenterPopupVertically(popup: L.Popup) {
+    const el = popup.getElement();
+    if (!el) return;
+
+    const rect = el.getBoundingClientRect();
+    const h = rect.height;                 // rzeczywista wysokość popupu
+    const c = this.map.getCenter();
+    const cPt = this.map.latLngToContainerPoint(c);
+
+    // Kotwica ma być ~h/2 niżej niż środek ekranu, żeby popup był na środku.
+    const targetPt = L.point(cPt.x, cPt.y + h / 2);
+
+    popup.setLatLng(this.map.containerPointToLatLng(targetPt));
+  }
+
 
   private buildCompareHtml(
     leftHeaderHtml: string, leftBodyHtml?: string, rightHeaderHtml?: string, rightBodyHtml?: string
