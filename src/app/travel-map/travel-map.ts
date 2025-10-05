@@ -2,19 +2,7 @@ import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild, inject } fr
 import { HttpClient } from '@angular/common/http';
 import * as L from 'leaflet';
 import { Observable, from } from 'rxjs';
-
-
-type NEProps = {
-  NAME_PL?: string; NAME_EN?: string;
-  ISO_A3?: string; ISO_A2?: string; ISO_N3?: string;
-  CONTINENT?: string; REGION_UN?: string; SUBREGION?: string;
-  POP_EST?: number; POP_YEAR?: number;
-  GDP_MD?: number; GDP_YEAR?: number;
-  INCOME_GRP?: string;
-  WIKIDATAID?: string;
-  // fallbacki (czasem różne nazwy w wersjach plików)
-  ADMIN?: string; NAME?: string; NAME_LONG?: string;
-};
+import { forkJoin } from 'rxjs';
 
 @Component({
   selector: 'app-travel-map',
@@ -35,6 +23,9 @@ export class TravelMapComponent implements AfterViewInit, OnDestroy {
   private readonly intFmt = new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 0 });
   private readonly gdpFmt = new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 0 });
 
+  private countryPropsByIso3 = new Map<string, NEProps>();
+
+
   ngAfterViewInit(): void {
     this.map = L.map(this.mapEl.nativeElement, { worldCopyJump: true })
       .setView([20, 0], 2);
@@ -45,6 +36,11 @@ export class TravelMapComponent implements AfterViewInit, OnDestroy {
 
     this.http.get<GeoJSON.FeatureCollection>('/ne_50m_admin_0_countries.json')
       .subscribe(world => {
+        (world.features as any[]).forEach(f => {
+          const iso = (f.properties?.ISO_A3 ?? '').toUpperCase();
+          if (iso) this.countryPropsByIso3.set(iso, f.properties);
+        });
+
         L.geoJSON(world, {
           style: () => ({
             color: '#333',
@@ -55,34 +51,95 @@ export class TravelMapComponent implements AfterViewInit, OnDestroy {
           onEachFeature: (feature: any, layer) => {
             layer.on('click', (e: L.LeafletMouseEvent) => {
               const props: NEProps = feature?.properties ?? {};
-              const headerHtml = this.buildHeaderHtml(props);
+              const iso3 = (props.ISO_A3 ?? '').toUpperCase();
 
-              // 1) utwórz popup i otwórz na mapie
-              const popup = L.popup({ maxWidth: 380, closeButton: true, className: 'travel-popup' })
+              const headerLeft = this.buildHeaderHtml(props);
+
+              // nagłówek PL z Natural Earth (jeśli brak – prosty fallback)
+              const plProps = this.countryPropsByIso3.get('POL') ?? { NAME_EN: 'Poland', ISO_A3: 'POL', ISO_A2: 'PL', ISO_N3: '616' };
+              const headerRight = this.buildHeaderHtml(plProps);
+
+              // 1) Otwórz popup od razu z dwoma kolumnami w trybie "Loading…"
+              const initialHtml = this.buildCompareHtml(headerLeft, undefined, headerRight, undefined);
+              const popup = L.popup({ maxWidth: 980, closeButton: true, className: 'travel-popup' })
                 .setLatLng(e.latlng)
-                .setContent(`
-      <div style="margin-top:10px;padding:10px;border:1px dashed #e5e7eb;border-radius:8px;background:#fcfcfc;font-size:13px;">
-        Loading travel insights…
-      </div>`)
+                .setContent(initialHtml)
                 .openOn(this.map);
 
-              // 2) async doładuj treść
-              const iso3 = props.ISO_A3;
-              this.fetchCountryDetailsByIso3(iso3).subscribe({
-                next: api => popup.setContent(this.buildApiHtml(api)),
-                error: _ => popup.setContent(headerHtml + `
-      <div style="margin-top:10px;padding:10px;border:1px solid #ffeea5ff;background: #fef2f2;color: #9c7502ff;border-radius:8px;font-size:13px;">
-        Nie udało się wczytać wiecej danych dla ${this.escapeHtml(iso3 ?? '—')}.
-      </div>`)
+              // 2) Równolegle dociągnij dane klikniętego kraju + Polski (POL.json)
+              const left$ = this.fetchCountryDetailsByIso3(iso3);
+              const right$ = this.fetchCountryDetailsByIso3('POL');
+
+              forkJoin([left$, right$]).subscribe({
+                next: ([leftApi, rightApi]) => {
+                  popup.setContent(this.buildCompareHtml(headerLeft, leftApi, headerRight, rightApi));
+                },
+                error: () => {
+                  forkJoin({
+                    left: left$.pipe(), right: right$.pipe()
+                  }).subscribe({
+                    next: ({ left, right }) => {
+                      popup.setContent(this.buildCompareHtml(headerLeft, left, headerRight, right));
+                    },
+                    error: () => {
+                      popup.setContent(this.buildCompareHtml(headerLeft, undefined, headerRight, undefined)
+                        .replace('Loading…', 'Błąd ładowania danych'));
+                    }
+                  });
+                }
               });
             });
-
 
             layer.on('mouseover', (e: any) => (e.target as L.Path).setStyle({ weight: 2, color: '#000' }));
             layer.on('mouseout', (e: any) => (e.target as L.Path).setStyle({ weight: 0.8, color: '#333' }));
           }
         }).addTo(this.map);
       });
+  }
+
+  private buildCompareHtml(
+    leftHeaderHtml: string, leftApi?: CountryApi,
+    rightHeaderHtml?: string, rightApi?: CountryApi
+  ): string {
+    const left = `
+    <div style="border:1px solid #e5e7eb;border-radius:12px;padding:10px;background:#fff;">
+      ${leftHeaderHtml}
+      ${leftApi ? this.buildApiHtml(leftApi) : `
+        <div style="margin-top:10px;padding:10px;border:1px dashed #e5e7eb;border-radius:8px;background:#fcfcfc;font-size:13px;">
+          Loading…
+        </div>
+      `}
+    </div>
+  `;
+
+    const right = `
+    <div style="border:1px solid #e5e7eb;border-radius:12px;padding:10px;background:#fff;">
+      ${rightHeaderHtml ?? `
+        <div style="font-weight:600;margin-bottom:6px;">Poland</div>
+      `}
+      ${rightApi ? this.buildApiHtml(rightApi) : `
+        <div style="margin-top:10px;padding:10px;border:1px dashed #e5e7eb;border-radius:8px;background:#fcfcfc;font-size:13px;">
+          Loading…
+        </div>
+      `}
+    </div>
+  `;
+
+    // 2-kolumnowy grid, responsywnie składa się do jednej kolumny przy wąskim oknie
+    return `
+    <div style="min-width:600px; max-width:900px; font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;">
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; align-items:start;">
+        <div>
+          <div style="font-size:12px;color:#6b7280;margin:0 0 6px 2px;">Wybrany kraj</div>
+          ${left}
+        </div>
+        <div>
+          <div style="font-size:12px;color:#6b7280;margin:0 0 6px 2px;">Porównanie (Polska)</div>
+          ${right}
+        </div>
+      </div>
+    </div>
+  `;
   }
 
   private fetchCountryDetailsByIso3(iso3?: string): Observable<CountryApi> {
@@ -98,7 +155,6 @@ export class TravelMapComponent implements AfterViewInit, OnDestroy {
       })
     );
   }
-
 
   // 2) Helper: bezpieczne pobieranie nazwy w PL/EN z fallbackiem
   private localizedName(p: NEProps): string {
@@ -120,7 +176,6 @@ export class TravelMapComponent implements AfterViewInit, OnDestroy {
   }
 
   // 4) Główny generator HTML popupu
-
   private buildHeaderHtml(p: NEProps): string {
     const name = this.localizedName(p);
     const isoA3 = p.ISO_A3 ?? '—', isoA2 = p.ISO_A2 ?? '—', isoN3 = p.ISO_N3 ?? '—';
@@ -138,24 +193,6 @@ export class TravelMapComponent implements AfterViewInit, OnDestroy {
           <span style="margin-right:8px;"><b>ISO3:</b> ${this.escapeHtml(isoA3)}</span>
           <span style="margin-right:8px;"><b>ISO2:</b> ${this.escapeHtml(isoA2)}</span>
           <span><b>ISO N3:</b> ${this.escapeHtml(isoN3)}</span>
-        </div>
-      </div>
-
-      <div style="background:#f7f7f7;border:1px solid #eee;border-radius:8px;padding:8px;margin-bottom:8px;">
-        <div style="font-size:12px;color:#444;margin-bottom:4px;"><b>Region</b></div>
-        <div style="font-size:13px;">
-          <div><b>Kontynent:</b> ${this.escapeHtml(region)}</div>
-          <div><b>Region (ONZ):</b> ${this.escapeHtml(run)}</div>
-          <div><b>Subregion:</b> ${this.escapeHtml(sub)}</div>
-        </div>
-      </div>
-
-      <div style="background:#f7f7f7;border:1px solid #eee;border-radius:8px;padding:8px;">
-        <div style="font-size:12px;color:#444;margin-bottom:4px;"><b>Demografia & Ekonomia</b></div>
-        <div style="font-size:13px;">
-          <div><b>Ludność:</b> ${pop}</div>
-          <div><b>PKB:</b> ${gdp}</div>
-          <div><b>Grupa dochodów:</b> ${this.escapeHtml(inc)}</div>
         </div>
       </div>
 
