@@ -3,3 +3,20 @@
 html, body { height:100%; margin:0; }
 :root, app-root { display:block; height:100%; }
 .leaflet-container { height:100vh; width:100%; }
+
+    /* Styl tylko dla naszych popupów */
+    .travel-popup .leaflet-popup-content {
+      max-height: 70vh;      /* limit wysokości */
+      overflow: auto;        /* przewijanie gdy treść długa */
+      padding-right: 8px;    /* trochę miejsca na scrollbar */
+    }
+
+    /* (opcjonalnie) troszkę większa „ramka” popupu */
+    .travel-popup .leaflet-popup-content-wrapper {
+      border-radius: 10px;
+    }
+
+    /* (opcjonalnie) ciaśniejszy margines wewnętrzny */
+    .travel-popup .leaflet-popup-content p {
+      margin: 0.35rem 0;
+    }
